@@ -1,0 +1,53 @@
+\iffalse
+
+\section{Training Infrastructure}
+
+This subsection introduces the key strategies for efficient model training，including large-scale pre-training and post-training. First, we employ a parallelism strategy to train the lite model on long-context videos. Second, a Runtime Balance strategy is proposed to address computational imbalance during joint image-video training. Additionally, we design Multi-Level Activation Checkpointing (MLAC) to reduce GPU memory usage and recomputation overhead. Finally, we optimize GPU utilization by implementing fused CUDA kernels to streamline fragmented I/O operations. As a result, out lite model attains a model FLOPs Utilization (MFU) of 38\% in large-scale training with thousands of GPUs.
+\subsection{Large-Scale Pre-Training Optimization}
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=.8\linewidth]{figures/training_infrastructure/runtime_balance.png}
+  \caption{Balance samples within one batch across GPUs by runtime metric.
+        \textbf{Top}: seqlen-to-runtime lookup table.
+        \textbf{Bottom left}: One batch samples across GPUs before balance.
+        \textbf{Bottom left}: One batch samples across GPUs after balance.}
+  \label{fig:runtime_balance}
+\end{figure}
+
+\paragraph{Parallelism Strategy.}
+We use 3D parallelism that includes data parallelism, context parallelism, and model sharding to support efficiently distributed training with long-context samples. FSDP~\citep{zhao2023pytorch} shards the model parameters, optimizer states, and gradients across GPUs, and enables overlap between computation and communication to reduce communication overhead and improve distributed training efficiency. We adopt Ulysess~\citep{jacobs2023deepspeed} as our context-parallelism strategy, which iteratively shards samples across the sequence dimension and the head dimension in token-dependent/independent layers through all-to-all communication.
+\paragraph{Runtime Balance.}
+Joint training of images and videos causes significant computational imbalance across GPUs, leading to inter-device synchronization overhead and reduced training throughput. Existing methods~\citep{ma2025step} based on seqlen (sequence length) and FLOPs fail to achieve optimal balance due to the non-linear relationship between training runtime and these metrics, influenced by varying operator efficiency. To address this, we propose Runtime Balance (\Cref{fig:runtime_balance}), which constructs an offline lookup table mapping seqlen to actual runtime. During training, the process gathers runtime estimates obtained via table queries from all ranks and employs a greedy algorithm to determine the global workload distribution. After that, ranks exchange training samples via communication based on the balancing results to achieve optimal load balance. Notably, runtime balancing is restricted within the same batch to preserve data consistency. To minimize training overhead, proactive balancing for the next batch is performed asynchronously in a sub-process to avoid waiting for the main training process.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\linewidth]{figures/training_infrastructure/mlao.png}
+  \caption{Multi-level activation checkpointing(MLAC). (a) Vanilla AC saves inputs on device could still encounter GPU OOM. (b) MLAC further supports offloading module inputs to achieve zero-activation AC, (c) and minimize recomputation overheads by saving compute-bound activations to multi-level storage space.}
+  \label{fig:mlao}
+\end{figure}
+\paragraph{Multi-Levels Activation Checkpointing.}
+Activation checkpointing~\citep{chen2016training} introduces significant recomputation overhead during backpropagation and may still encounter GPU OOM issues in long-context scenarios, as it inevitably requires caching the input tensor of the wrapped module. We introduce Multi-Level Activation Checkpointing (MLAC), as shown in \Cref{fig:mlao}, a method for selectively saving any intermediate activation during forward pass on multiple levels of storage, such as GPU, CPU, and disk memory. MLAC minimizes recomputation overhead during backpropagation by prioritizing the caching of output tensors from compute-bound operations. Furthermore, it supports offloading input tensors of the gradient checkpointing module on the CPU and disk to attain zero
+activation occupancy in GPU memory, which allows training larger models with longer context.
+MLAC incorporates an efficient asynchronous caching and prefetching mechanism that optimizes the overlap between memory transfers and forward/backward computations. Compared to vanilla AC, MLAC makes full use of the available hardware resources and significantly improves training efficiency.
+
+\paragraph{Fused Kernel.}
+IO-bound operations such as normalization and RoPE (rotary position encoding) frequently access memory, preventing the Tensor/CUDA core from being fully utilized. 
+We introduce kernel fusion techniques that leverage registers and shared memory to store intermediate results from consecutive memory-access-intensive operators and fuse them into a single CUDA kernel. These fused kernels reduce the global memory accesses to one-tenth of the baseline, significantly improving the kernel's arithmetic intensity. Specifically, we fuse QK-Norm, RoPE, and all the attention preprocessing operations and implement the corresponding forward and backward fused kernels. Similar optimization strategies are applied to the rest of the memory-access-intensive operators in the model to improve the training and inference efficiency.
+
+\fi
+
+\section{Training Infrastructures}
+To enable efficient large-scale pre-training of the DiT model, we design a highly
+optimized training system that emphasizes hardware efficiency, scalability, and robustness. The key components
+are summarized as follows.
+Parallelism and Memory Optimization. We employ Hybrid Sharded Data Parallelism (HSDP) to efficiently
+shard weights and support large-scale training without resorting to tensor or expert parallelism. Memory
+usage is optimized through timely release of hidden states, activation offloading, and enhanced FSDP support,
+enabling training of large models within available GPU resources.
+Kernel and Workload Optimization. Performance-critical operations are accelerated by combining torch.compile
+with handcrafted CUDA kernels and operator fusion, reducing redundant memory access. To address workload
+imbalance from variable sequence lengths, we introduce a global greedy sample allocation strategy with
+asynchronous pipelines, achieving more balanced per-GPU utilization.
+Fault Tolerance. Multi-level fault tolerance is built into the system, including periodic checkpointing of model,
+optimizer, and dataloader states, pre-launch health checks to exclude faulty nodes, and reduced initialization
+overhead. These measures ensure stability and sustained throughput during long-term distributed training.

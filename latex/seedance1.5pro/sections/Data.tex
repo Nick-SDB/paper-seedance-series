@@ -1,0 +1,52 @@
+\section{Data}
+\label{sec:data}
+
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\textwidth]{figures/data_processing.pdf}
+% \caption{}
+% \label{fig:data_processing}
+% \end{figure*}
+
+
+\subsection{Data Curation Pipeline}
+
+To construct a dataset capable of high-fidelity audio–visual generation, we design a comprehensive multi-stage data curation pipeline. Compared with the earlier vision-only version, the upgraded pipeline pays more attention to audio–visual coherence, motion expressiveness, and a curriculum-oriented data stage. Each component of the pipeline is listed below in detail.
+
+\textbf{\textit{Holistic Audio–Visual Sourcing.}}
+Firstly, we collecting data that captures the full spectrum of interactions between visual dynamics and acoustic environments. The sourcing strategy maintains diversity across subjects, scenes, styles, and motion patterns, while simultaneously ensuring wide coverage of audio modalities. This includes variations in human speech across languages and speaking styles, environmental ambience spanning natural and urban contexts, mechanical and object-induced sound events, and other acoustic cues that tightly correlate with visual motion. The goal is to obtain a balanced corpus in which vision features are matched with equally diverse and representative audio ones.
+
+\textbf{\textit{Audio-Aware Temporal Segmentation.}}
+Traditional segmentation pipelines rely solely on visual shot boundaries, which often disrupt coherent audio events. To mitigate this issue, we introduce an audio-aware segmentation mechanism that jointly analyzes visual transitions and short-time acoustic cues. A segment boundary is retained only when visual discontinuities coincide with audio-level evidence, such as a natural pause or a low-activity interval in the soundtrack. This produces clips that preserve semantic continuity in both modalities and ensure that each segment forms a meaningful unit for training audio–visual generation models.
+
+\textbf{\textit{Multimodal Quality Filtering.}}
+We apply a rigorous filtering stage to enforce high perceptual quality and safety requirements across both audio and visual channels. Visual quality screening uses a combination of fidelity predictors, aesthetic scoring models, and color consistency metrics. Low-resolution or poorly composed clips are removed. To further improve temporal expressiveness, motion characteristics are evaluated to enable the exclusion of segments with weak, trivial, or uninformative motion.
+%
+Audio quality is examined through signal-level diagnostics that detect silence, low signal-to-noise ratio, excessive amplification, and other forms of degradation. We use an audio–visual synchronization estimator to measure temporal correspondence between audio and visual actions. Clips exhibiting severe misalignment are discarded to guarantee reliable temporal pairing between modalities.
+
+\textbf{\textit{Joint Audio–Visual Distribution Rebalancing.}}
+Large-scale raw collections display substantial long-tail imbalances across both visual and acoustic dimensions. To achieve a well-behaved training distribution, we rebalance the data jointly across visual categories (e.g., object-centric scenes, human-centric activities, and landscape environments) and audio categories (including speech, ambient noise, music, and mechanical or natural sound events). The joint distribution over the Cartesian product of these categories reveals underrepresented combinations that arise infrequently in web-scale data, such as uncommon actions paired with rare environmental acoustics. We increase the sampling weight of such sparse pairs while reducing redundancy among overwhelmingly frequent ones. This recalibration improves the diversity of cross-modal contexts and encourages robust generalization over the full audio–visual manifold.
+
+\textbf{\textit{Curriculum-Based Data Staging.}}
+The curated dataset is organized into a multi-stage curriculum designed to gradually strengthen the model’s capacity for audio–visual alignment and generative fidelity. The first stage focuses on enabling the model to acquire fundamental cross-modal correspondence and temporal grounding.
+%
+The second stage introduces more complex motion patterns, challenging acoustic conditions, multi-speaker or multi-source environments, and scenes where overlapping or rapidly changing sound events occur. As the model progresses through the curriculum, it experiences increasingly difficult audio–visual interactions, ultimately building the ability to synthesize coherent, realistic, and contextually appropriate audio for a wide variety of dynamic visual scenarios.
+
+\subsection{Video Captioning}
+\label{sec:caption}
+
+Based on the captioner of Seedance 1.0, we further enhanced the richness of content descriptions, encompassing more detailed depictions of camera movements, actions, and aesthetic elements. Additionally, we have improved the accuracy of shot transition detection and text recognition capabilities. While ensuring accuracy, we also strengthened the professionalism of domain-specific descriptions and the differentiation between descriptions of content with varying quality, tailored to data from different fields.
+
+To enable audio generation, we further added audio descriptions in the caption, covering multiple types such as dialogue, music, and sound effects. Similar to video descriptions, audio descriptions also maintain the richness of content.
+
+We utilized the in-house Seed Omni Model to train our captioner, which possesses strong video understanding,  text recognition and audio recognition capabilities. Simultaneously, we performed quantization acceleration on the model, enabling it to handle annotation for massive volumes of training data.
+
+
+
+\subsection{Efficient Engineering Infrastructure}
+\label{sec:engineering_infra}
+
+The data pipeline for video generation is required to process multi-modal inputs from videos, images, audio, and text. Sustaining a daily processing throughput of several hundreds of millions imposes stringent requirements on performance optimization.
+Firstly, at the resource level, our engineering pipeline is equipped with exceptional flexibility, reflected in its ability to inference with various forms of unstable computing resources. Examples include on-demand preemptive resources, reserved resources available only within specific time windows, and low-cost CPU resources.
+Meanwhile, through a well-designed pipeline parallelism mechanism, we achieve high levels of asynchronous parallelism to maximize the utilization of CPUs and GPUs.
+Finally, by building automation infrastructure, we minimize human intervention in the data processing workflow, reduce operational dependency and intermediate waiting time, and fully leverage available computing resources.

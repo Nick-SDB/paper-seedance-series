@@ -1,0 +1,34 @@
+\begin{table}[ht!]
+  \centering
+  \caption{I2V usability and satisfaction rates across video and audio dimensions.}
+  \vspace{-0.1cm}
+  \label{tab:i2v_rates}
+  \fittowidth{%
+  \begin{tabular}{l | ccc | ccc}
+  \toprule
+  & \multicolumn{3}{c|}{\textbf{Video}} & \multicolumn{3}{c}{\textbf{Audio}} \\
+  \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+  \multicolumn{1}{c|}{\multirow{-2}{*}{\textbf{Model}}} & \textbf{\makecell{Motion\\Quality}} & \textbf{\makecell{Video Prompt\\Following}} & \textbf{\makecell{Image\\Preservation}} & \textbf{\makecell{Quality
+\&\\Expressiveness}} & \textbf{\makecell{Audio-Visual\\Sync}} & \textbf{\makecell{Audio Prompt\\Following}} \\
+  \midrule
+  \multicolumn{7}{c}{\textbf{\textit{Usability Rate (score $\geq$ 3)}}} \\
+  \midrule
+  Wan 2.6~\cite{wan2p6}          & 32.71\% & 59.02\% & 59.77\% & 27.03\% & 25.68\% & 51.80\% \\
+  Kling 2.6~\cite{kling2p6}        & 48.72\% & 48.72\% & 80.59\% & 27.19\% & 31.14\% & 30.26\% \\
+  Veo3.1~\cite{veo3p1}           & 59.69\% & \underline{65.50\%} & 67.05\% & 60.75\% & 59.35\% & 56.54\% \\
+  Seedance 1.5 Pro~\cite{seedance1p5} & 51.44\% & 58.99\% & 80.58\% & \underline{93.99\%} & \underline{80.26\%} & \underline{70.39\%} \\
+  Kling 3.0~\cite{kling3.0}        & \underline{68.00\%} & 60.00\% & \underline{90.55\%} & 77.39\% & 68.70\% & 66.52\% \\
+  Seedance 2.0     & \textbf{87.05\%} & \textbf{88.85\%} & \textbf{91.37\%} & \textbf{97.42\%} & \textbf{91.85\%} & \textbf{92.27\%} \\
+  \midrule
+  \multicolumn{7}{c}{\textbf{\textit{Satisfaction Rate (score $\geq$ 4)}}} \\
+  \midrule
+  Wan 2.6~\cite{wan2p6}          & 2.63\% & 16.54\% & 7.52\% & 0.45\% & 1.80\% & 9.91\% \\
+  Kling 2.6~\cite{kling2p6}        & 5.86\% & 9.52\% & 19.05\% & 1.32\% & 2.19\% & 5.70\% \\
+  Veo3.1~\cite{veo3p1}           & 7.36\% & \underline{20.54\%} & 6.20\% & 7.48\% & 10.28\% & 24.30\% \\
+  Seedance 1.5 Pro~\cite{seedance1p5} & 3.60\% & 18.71\% & 12.59\% & \underline{13.30\%} & \underline{15.45\%} & \underline{37.77\%} \\
+  Kling 3.0~\cite{kling3.0}        & \underline{12.00\%} & 18.91\% & \underline{27.27\%} & 12.61\% & 15.22\% & 20.87\% \\
+  Seedance 2.0     & \textbf{43.88\%} & \textbf{47.48\%} & \textbf{38.85\%} & \textbf{57.08\%} & \textbf{54.94\%} & \textbf{63.52\%} \\
+  \bottomrule
+  \end{tabular}%
+  }
+\end{table}

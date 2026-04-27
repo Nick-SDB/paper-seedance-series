@@ -1,0 +1,123 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Alibaba Group}(2025)]{wan2p6}
+{Alibaba Group}.
+\newblock {Wan2.6}.
+\newblock \url{https://wan.video/introduction/wan2.6}, 2025.
+
+\bibitem[{Arena AI}()]{aiarena}
+{Arena AI}.
+\newblock Arena ai leaderboard.
+\newblock \url{https://arena.ai/leaderboard}.
+
+\bibitem[{ByteDance Seed Team}(2026)]{seed2p0}
+{ByteDance Seed Team}.
+\newblock {Seed2.0 Model Card: Towards Intelligence Frontier for Real-World Complexity}.
+\newblock \url{https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf}, 2026.
+
+\bibitem[Deng et~al.(2025)Deng, Zhu, Li, Gou, Li, Wang, Zhong, Yu, Nie, Song, et~al.]{bagel}
+Chaorui Deng, Deyao Zhu, Kunchang Li, Chenhui Gou, Feng Li, Zeyu Wang, Shu Zhong, Weihao Yu, Xiaonan Nie, Ziang Song, et~al.
+\newblock Emerging properties in unified multimodal pretraining.
+\newblock \emph{arXiv preprint arXiv:2505.14683}, 2025.
+
+\bibitem[Gao et~al.(2025{\natexlab{a}})Gao, Gong, Guo, Hou, Lai, Li, Li, Lian, Liao, Liu, et~al.]{seedream3}
+Yu~Gao, Lixue Gong, Qiushan Guo, Xiaoxia Hou, Zhichao Lai, Fanshi Li, Liang Li, Xiaochen Lian, Chao Liao, Liyang Liu, et~al.
+\newblock Seedream 3.0 technical report.
+\newblock \emph{arXiv preprint arXiv:2504.11346}, 2025{\natexlab{a}}.
+
+\bibitem[Gao et~al.(2025{\natexlab{b}})Gao, Guo, Hoang, Huang, Jiang, Kong, Li, Li, Li, Li, et~al.]{seedance1p0}
+Yu~Gao, Haoyuan Guo, Tuyen Hoang, Weilin Huang, Lu~Jiang, Fangyuan Kong, Huixia Li, Jiashi Li, Liang Li, Xiaojie Li, et~al.
+\newblock Seedance 1.0: Exploring the boundaries of video generation models.
+\newblock \emph{arXiv preprint arXiv:2506.09113}, 2025{\natexlab{b}}.
+
+\bibitem[Gong et~al.(2025)Gong, Hou, Li, Li, Lian, Liu, Liu, Liu, Lu, Shi, et~al.]{seedream2}
+Lixue Gong, Xiaoxia Hou, Fanshi Li, Liang Li, Xiaochen Lian, Fei Liu, Liyang Liu, Wei Liu, Wei Lu, Yichun Shi, et~al.
+\newblock Seedream 2.0: A native chinese-english bilingual image generation foundation model.
+\newblock \emph{arXiv preprint arXiv:2503.07703}, 2025.
+
+\bibitem[{Google DeepMind}(2025)]{veo3p1}
+{Google DeepMind}.
+\newblock Veo~3.1.
+\newblock \url{https://deepmind.google/models/veo}, 2025.
+
+\bibitem[Guo et~al.(2025)Guo, Wu, Zhu, Leng, Shi, Chen, Fan, Wang, Jiang, Wang, et~al.]{seed1p5}
+Dong Guo, Faming Wu, Feida Zhu, Fuxing Leng, Guang Shi, Haobin Chen, Haoqi Fan, Jian Wang, Jianyu Jiang, Jiawei Wang, et~al.
+\newblock Seed1. 5-vl technical report.
+\newblock \emph{arXiv preprint arXiv:2505.07062}, 2025.
+
+\bibitem[{Kuaishou Technology}(2025{\natexlab{a}})]{kling2p6}
+{Kuaishou Technology}.
+\newblock Kling video 2.6.
+\newblock \url{https://kling.ai}, 2025{\natexlab{a}}.
+
+\bibitem[{Kuaishou Technology}(2025{\natexlab{b}})]{klingO1}
+{Kuaishou Technology}.
+\newblock Kling o1.
+\newblock \url{https://kling.ai}, 2025{\natexlab{b}}.
+
+\bibitem[{Kuaishou Technology}(2026)]{kling3.0}
+{Kuaishou Technology}.
+\newblock {Kling 3.0}.
+\newblock \url{https://kling.ai}, 2026.
+
+\bibitem[Liao et~al.(2025)Liao, Liu, Wang, Luo, Zhang, Zhao, Wu, Li, Tian, and Huang]{mogao}
+Chao Liao, Liyang Liu, Xun Wang, Zhengxiong Luo, Xinyu Zhang, Wenliang Zhao, Jie Wu, Liang Li, Zhi Tian, and Weilin Huang.
+\newblock Mogao: An omni foundation model for interleaved multi-modal generation.
+\newblock \emph{arXiv preprint arXiv:2505.05472}, 2025.
+
+\bibitem[{OpenAI}(2025)]{sora2}
+{OpenAI}.
+\newblock Sora~2.
+\newblock \url{https://openai.com/index/sora-2/}, 2025.
+
+\bibitem[Seawead et~al.(2025)Seawead, Yang, Lin, Zhao, Lin, Ma, Guo, Chen, Qi, Wang, et~al.]{seaweed}
+Team Seawead, Ceyuan Yang, Zhijie Lin, Yang Zhao, Shanchuan Lin, Zhibei Ma, Haoyuan Guo, Hao Chen, Lu~Qi, Sen Wang, et~al.
+\newblock Seaweed-7b: Cost-effective training of video generation foundation model.
+\newblock \emph{arXiv preprint arXiv:2504.08685}, 2025.
+
+\bibitem[Seedance et~al.(2025)Seedance, Chen, Chen, Chen, Chen, Chen, Chen, Cheng, Cheng, Cheng, et~al.]{seedance1p5}
+Team Seedance, Heyi Chen, Siyan Chen, Xin Chen, Yanfei Chen, Ying Chen, Zhuo Chen, Feng Cheng, Tianheng Cheng, Xinqi Cheng, et~al.
+\newblock Seedance 1.5 pro: A native audio-visual joint generation foundation model.
+\newblock \emph{arXiv preprint arXiv:2512.13507}, 2025.
+
+\bibitem[Seedream et~al.(2025)Seedream, Chen, Gao, Gong, Guo, Guo, Guo, Hou, Huang, Huang, et~al.]{seedream4}
+Team Seedream, Yunpeng Chen, Yu~Gao, Lixue Gong, Meng Guo, Qiushan Guo, Zhiyao Guo, Xiaoxia Hou, Weilin Huang, Yixuan Huang, et~al.
+\newblock Seedream 4.0: Toward next-generation multimodal image generation.
+\newblock \emph{arXiv preprint arXiv:2509.20427}, 2025.
+
+\bibitem[{ShengShu Technology}(2026)]{viduq2}
+{ShengShu Technology}.
+\newblock Vidu q2 pro.
+\newblock \url{https://www.vidu.com}, 2026.
+
+\bibitem[Shi et~al.(2024)Shi, Wang, and Huang]{seededit}
+Yichun Shi, Peng Wang, and Weilin Huang.
+\newblock Seededit: Align image re-generation to image editing.
+\newblock \emph{arXiv preprint arXiv:2411.06686}, 2024.
+
+\bibitem[Wang et~al.(2025)Wang, Shi, Lian, Zhai, Xia, Xiao, Huang, and Yang]{seededit3p0}
+Peng Wang, Yichun Shi, Xiaochen Lian, Zhonghua Zhai, Xin Xia, Xuefeng Xiao, Weilin Huang, and Jianchao Yang.
+\newblock Seededit 3.0: Fast and high-quality generative image editing.
+\newblock \emph{arXiv preprint arXiv:2506.05083}, 2025.
+
+\bibitem[Wu et~al.(2025)Wu, Gao, Ye, Li, Li, Guo, Liu, Xue, Hou, Liu, et~al.]{rewarddance}
+Jie Wu, Yu~Gao, Zilyu Ye, Ming Li, Liang Li, Hanzhong Guo, Jie Liu, Zeyue Xue, Xiaoxia Hou, Wei Liu, et~al.
+\newblock Rewarddance: Reward scaling in visual generation.
+\newblock \emph{arXiv preprint arXiv:2509.08826}, 2025.
+
+\bibitem[Xue et~al.(2025)Xue, Wu, Gao, Kong, Zhu, Chen, Liu, Liu, Guo, Huang, et~al.]{dancegrpo}
+Zeyue Xue, Jie Wu, Yu~Gao, Fangyuan Kong, Lingting Zhu, Mengzhao Chen, Zhiheng Liu, Wei Liu, Qiushan Guo, Weilin Huang, et~al.
+\newblock Dancegrpo: Unleashing grpo on visual generation.
+\newblock \emph{arXiv preprint arXiv:2505.07818}, 2025.
+
+\bibitem[Zeng et~al.(2024)Zeng, Wei, Zheng, Zou, Wei, Zhang, and Li]{pixeldance}
+Yan Zeng, Guoqiang Wei, Jiani Zheng, Jiaxin Zou, Yang Wei, Yuchen Zhang, and Hang Li.
+\newblock Make pixels dance: High-dynamic video generation.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, 2024.
+
+\end{thebibliography}

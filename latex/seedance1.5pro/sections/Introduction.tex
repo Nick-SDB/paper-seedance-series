@@ -1,0 +1,55 @@
+
+
+\section{Introduction}
+Over the past year, the field of visual (video) generation  \cite{gong2025seedream, gao2025seedream, seedream2025seedream,wu2025qwen,wu2025hunyuanvideo,wan2025wan}
+ has seen rapid development. The emergence of proprietary commercial systems, such as Veo, Sora, Kling series and Seedance \cite{gao2025seedance}, alongside open-source models like Wan~\citep{wan2025wan} and Hunyuan Video 1.5~\citep{kong2024hunyuanvideo}, has significantly propelled the widespread adoption of video generation technologies across both academia and industry. More recently, substantial progress has been made in joint audio-video generation. The release of Wan 2.5, Kling 2.6, and Sora 2 marks a solid step forward, transforming video generation capabilities into practical, utility-driven tools.
+
+In this work, we present Seedance 1.5 pro, a foundational model designed with native support for joint video-audio generation. It is capable of performing a diverse range of tasks, including text-to-audio-video synthesis and image-guided audio-video generation. Seedance 1.5 pro incorporates the following key technical advancements:
+\begin{itemize}[leftmargin=*]
+
+\item \textbf{\textit{Comprehensive Audio–Visual Data Framework.}}
+We present a holistic data framework for high-quality video–audio generation that integrates a multi-stage curation pipeline, an advanced captioning system, and scalable infrastructure. The pipeline prioritizes video–audio coherence, motion expressiveness, and curriculum-based data scheduling, while our captioning system provides rich, professional-grade descriptions for both video and audio modalities. This robust framework is underpinned by an efficient engineering infrastructure optimized for massive multi-modal data processing.
+
+
+\item \textbf{\textit{Unified Multimodal Joint Generation Architecture.}}
+To achieve native video–audio joint synthesis, we propose a unified framework based on the MMDiT \cite{esser2024scaling} architecture. This design facilitates deep cross-modal interaction, ensuring precise temporal synchronization and semantic consistency between visual and auditory streams. By leveraging multi-task pre-training on large-scale mixed-modality datasets, our model achieves robust generalization across diverse downstream tasks, including Text-to-Video-Audio (T2VA), Image-to-Video-Audio (I2VA), and unimodal video generation (T2V, I2V).
+
+
+ \item \textbf{\textit{Meticulous Post-training Optimization.}}  
+We utilized high-quality audio-video datasets for Supervised Fine-Tuning (SFT), followed by a Reinforcement Learning from Human Feedback (RLHF\cite{liu2025flow,xue2025dancegrpo,wu2025rewarddance,zhang2024unifl}) algorithm specifically tailored for audio-video contexts. Specifically, our multi-dimensional reward model enhances performance in Text-to-Video (T2V) and Image-to-Video (I2V) tasks, improving motion quality, visual aesthetics, and audio fidelity. Moreover, targeted infrastructure optimizations to our RLHF pipeline have yielded a nearly 3$\times$ improvement in training speed.
+
+\item \textbf{\textit{Efficient Inference Acceleration.}} We further optimized a multi-stage distillation framework \cite{ren2025hyper,geng2025mean,shao2025rayflow}  to substantially reduce the Number of Function Evaluations (NFE) required during generation. By integrating inference infrastructure optimizations—such as quantization and parallelism, we achieved an end-to-end acceleration exceeding 10× while preserving model performance.
+
+\end{itemize} 
+
+\begin{figure*}[hb]
+\centering
+\includegraphics[width=\textwidth]{figures/stage.png}
+\caption{Overview of training and inference pipeline of Seedance 1.5 pro.}
+\label{fig:stage}
+\end{figure*}
+
+Seedance 1.5 pro aims to elevate the ceiling of visual impact and motion expressiveness. Seedance 1.5 pro demonstrates comprehensive advancements in multilingual adaptation, motion expressiveness, camera scheduling, and dialect delivery. Its performance in scenarios such as Chinese film production, short dramas, and traditional performing arts demonstrates significant potential for practical application in multi-shot video generation workflows:
+
+
+\begin{itemize}[leftmargin=*]
+
+\item \textbf{Precise Audio-Visual Synchronization and Multilingual Support.}
+The model realizes high audio-visual consistency during generation, significantly improving the alignment accuracy of lip movements, intonation, and performance rhythm. It natively supports multiple languages and regional dialects, accurately capturing their unique vocal prosody and emotional tension. This capability imparts a natural performance quality to stylized narratives, such as comedies and animations, thereby greatly enhancing character atmosphere and expressiveness.
+
+\item \textbf{Cinematic Camera Control and Dynamic Tension.} 
+The model possesses autonomous camera scheduling capabilities, enabling the execution of complex movements such as continuous long takes and dolly zooms (Hitchcock zoom). Additionally, it achieves cinematic scene transitions and professional color grading, substantially enhancing the dynamic tension of the video.
+
+
+\item \textbf{Enhanced Semantic Understanding and Narrative Coherence.} 
+Through strengthened semantic understanding, Seedance 1.5 pro achieves precise analysis of narrative contexts. It significantly improves the overall narrative coordination of audio-visual segments, providing strong support for professional-grade content creation.
+
+\end{itemize}
+
+Seedance 1.5 pro is scheduled to be integrated into multiple platforms, including Doubao\footnotemark[1] and Jimeng\footnotemark[2], by December 2025. We envision this model serving as a vital productivity tool, designed to enhance both professional workflows and daily creative applications.
+
+\footnotetext[1]{https://www.doubao.com/chat/create-video}
+\footnotetext[2]{https://jimeng.jianying.com/ai-tool/video/generate}
+
+
+

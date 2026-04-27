@@ -1,0 +1,112 @@
+\documentclass[]{bytedance_seed}
+
+% single-column: \documentclass[]{bytedance_seed}, 
+%Please prioritize using single-column。
+
+% twocolumn: \documentclass[twocolumn]{bytedance_seed}
+
+\usepackage[toc,page,header]{appendix}
+\usepackage{calc}
+\usepackage{float}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{minitoc}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{pifont}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{enumitem}
+
+\setlength{\cftbeforesubsecskip}{1.5pt}
+\usepackage{mathrsfs}
+\usepackage{adjustbox}
+\usepackage{multirow}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{changepage}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{bm}
+\usepackage{hyperref}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{minitoc}
+
+
+
+
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+\newcommand{\fittowidth}[1]{%
+  \sbox0{#1}%
+  \ifdim\wd0>\textwidth
+    \resizebox{\textwidth}{!}{\usebox0}%
+  \else
+    \usebox0%
+  \fi
+}
+
+
+
+%%%%%%%%%%%%%%%%%%%%
+
+\title{Seedance 2.0: \\ Advancing Video Generation for World Complexity}
+\author{ByteDance Seed}
+% \author[1,2,*, \dagger]{Author1}
+% \author[1]{Author2}
+% \author[1,2,*]{Author3}
+% \author[1]{Author4}
+% \author[1, \dagger]{Author5}
+
+%论文单位请使用ByteDance Seed
+% \affiliation[1]{ByteDance Seed}
+% \affiliation[2]{Peking University}
+
+
+% \contribution[*]{Work done at ByteDance Seed}
+% \contribution[\dagger]{Corresponding authors}
+
+% \abstract{
+% xxx
+% }
+
+% \date{\today}
+% \correspondence{Author1 at \email{xxx@bytedance.com}, Author5 at \email{xxx}}
+
+% % You can add additional info fields as follows 
+% \checkdata[Project Page]{\url{xxx}}
+
+\begin{document}
+\maketitle
+
+%不需要目录就注释掉 注意目录不要和第一页放在一块 要有\newpage
+%\newpage
+%\tableofcontents
+%\newpage
+
+\input{sections/introduction}
+% \input{sections/relatedwork}
+
+
+\input{sections/evaluation}
+
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{main}
+
+\clearpage
+\input{sections/contributions}
+
+% \clearpage
+% \beginappendix
+% \input{sections/appendix}
+
+\end{document}

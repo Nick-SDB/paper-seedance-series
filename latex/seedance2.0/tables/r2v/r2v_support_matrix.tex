@@ -1,0 +1,46 @@
+\begin{table}[H]
+\centering
+\caption{R2V multi-modal task support across models. \cmark\ = supported, \xmark\ = not supported.}
+\vspace{-0.2cm}
+\label{tab:r2v_task_support}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Task} & \textbf{Input Modality} & \textbf{Seedance 2.0} & \textbf{Kling 3 Omni}~\cite{kling3.0} & \textbf{Vidu Q2 Pro}~\cite{viduq2} & \textbf{Kling O1}~\cite{klingO1} \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{Subject\\Reference}}
+& Image Reference                          & \cmark & \cmark & \cmark & \cmark \\
+& Video Reference                          & \cmark & \cmark & \cmark & \xmark \\
+& Audio-Visual Reference                   & \cmark & \cmark & \cmark & \xmark \\
+& Audio + Image Reference                  & \cmark & \cmark & \cmark & \xmark \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{Motion\\Reference}}
+& Video Motion Reference                   & \cmark & \cmark & \cmark & \cmark \\
+& Video Motion Reference + Image Reference & \cmark & \cmark & \cmark & \cmark \\
+& Video Motion Reference + First Frame     & \cmark & \cmark & \cmark & \cmark \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{Visual Effects /\\Creative Ref.}}
+& Visual Effects / Creative Reference                    & \cmark & \xmark & \xmark & \xmark \\
+& Visual Effects / Creative Reference + Image Reference  & \cmark & \xmark & \xmark & \xmark \\
+& Visual Effects / Creative Reference + First Frame      & \cmark & \xmark & \xmark & \xmark \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Style\\Reference}}
+& Style Image Reference                    & \cmark & \xmark & \cmark & \cmark \\
+& Style Image + Subject Image Reference    & \cmark & \xmark & \cmark & \cmark \\
+& Style Video Reference                    & \cmark & \xmark & \cmark & \cmark \\
+& Style Video + Subject Image Reference    & \cmark & \xmark & \cmark & \cmark \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{Video\\Editing}}
+& Video Instruction Editing                & \cmark & \cmark & \cmark & \cmark \\
+& Video Reference Image Editing            & \cmark & \cmark & \cmark & \cmark \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Continuation\\/ Extension}}
+& Continuation                             & \cmark & \xmark & \xmark & \xmark \\
+& Continuation + Subject Image Reference   & \cmark & \xmark & \xmark & \xmark \\
+& Extension                                & \cmark & \xmark & \xmark & \xmark \\
+& Extension + Subject Image Reference      & \cmark & \xmark & \xmark & \xmark \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-0.3cm}
+\end{table}

@@ -1,0 +1,149 @@
+\documentclass[]{bytedance_seed}
+
+% single-column: \documentclass[]{bytedance_seed}, 
+%Please prioritize using single-column。
+
+% twocolumn: \documentclass[twocolumn]{bytedance_seed}
+
+\usepackage[toc,page,header]{appendix}
+
+\input{resources/packages}
+\input{resources/math_macro}
+\setlength{\cftbeforesubsecskip}{1.5pt}
+\usepackage{mathrsfs}
+\usepackage{adjustbox}
+\usepackage{multirow}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{changepage}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{bm}
+\usepackage{hyperref}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{minitoc}
+
+
+
+
+\newcommand{\dif}{\mathrm d}
+\newcommand{\ie}{\emph{i.e., }}
+\newcommand{\eg}{\emph{e.g., }}
+\newcommand{\model}{Seedance 1.5 pro }
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%
+
+%\title{Seedream 3.0: A Native High-Resolution Multilingual Image Generation Foundation Model}
+\title{Seedance 1.5 pro: A Native Audio-Visual Joint Generation Foundation Model}
+
+% Cost-Effective Training of
+% Video Generation Foundation Model
+
+
+\author[]{ByteDance Seed}
+%\author[1]{Author2}
+
+
+% \affiliation[]{Seed Vision Team, ByteDance} 
+%\affiliation[2]{Peking University}
+%\contribution[*]{Work done at ByteDance Seed}
+%\contribution[\dagger]{Corresponding authors}
+
+\abstract{
+Recent strides in video generation have paved the way for unified audio-visual generation. In this work, we present Seedance 1.5 pro, a foundational model engineered specifically for native, joint audio-video generation. 
+Leveraging a dual-branch Diffusion Transformer architecture, the model integrates a cross-modal joint module with a specialized multi-stage data pipeline, achieving exceptional audio-visual synchronization and superior generation quality. To ensure practical utility, we implement meticulous post-training optimizations, including Supervised Fine-Tuning (SFT) on high-quality datasets and Reinforcement Learning from Human Feedback (RLHF) with multi-dimensional reward models. Furthermore, we introduce an acceleration framework that boosts inference speed by over 10$\times$.
+Seedance 1.5 pro distinguishes itself through precise multilingual and dialect lip-syncing, dynamic cinematic camera control, and enhanced narrative coherence, positioning it as a robust engine for professional-grade content creation.
+Seedance 1.5 pro is now accessible on \href{https://console.volcengine.com/ark/region:ark+cn-beijing/experience/vision?type=GenVideo}{Volcano Engine}\textsuperscript{$\alpha$}.
+}
+
+
+
+
+%\date{\today}
+%\correspondence{Authors are listed in  \cref{contributions}.}
+
+% You can add additional info fields as follows 
+\checkdata[Official Page]{\url{https://seed.bytedance.com/seedance1_5_pro} }
+\checkdata[\textsuperscript{$\alpha$}Model ID]{Doubao-Seedance-1.5-pro}
+
+\begin{document}
+\begin{CJK*}{UTF8}{gbsn}
+
+
+\maketitle
+
+\definecolor{chinese_red}{HTML}{8B4513}
+\definecolor{english_blue}{HTML}{4169E1}
+
+\begin{figure}[ph]
+\begin{center}
+
+\includegraphics[height=8.0cm]{figures/rader_all.png}
+% \includegraphics[trim=0cm 23cm 0cm 0cm,clip,height=6.5cm]{figures/radar_new/radar_aa_arena.png}
+\end{center}
+\label{fig:overall_eval}
+\caption{Overall Evaluation. Left: Video Evaluation; Right: Audio Evaluation.}
+\end{figure}%
+% \footnotetext[1]{
+% Seedream 3.0 ranks first at Artifcial Analysis Text to Image Model Leaderboard with an Arena ELO score of 1158 at 17.0K Appearances. For the latest information, please visit
+% \url{https://artificialanalysis.ai/text-to-image/arena?tab=Leaderboard}}
+
+%\begin{figure}[pt]
+%\begin{center}
+%\includegraphics[width=0.88\linewidth]{figures/seedream3_overall.png}
+%\end{center}
+%\label{fig:teaser}
+%\vspace{-1pt}
+%\caption{Seedream 3.0 visualization.}
+%\end{figure}
+
+% \newpage
+
+
+\clearpage
+
+
+% \tableofcontents
+
+% \newpage
+
+\input{sections/Introduction}
+
+% \newpage
+
+% \input{sections/Model_Design}
+
+% \input{sections/Data}
+
+% \input{sections/Model_Train}
+
+% \input{sections/Model_Optimization}
+
+% \input{sections/infrastructure}
+
+
+\input{sections/Model_Performance}
+
+
+% \input{sections/Conclusion}
+
+\clearpage
+
+\bibliographystyle{plainnat}
+\bibliography{main}
+
+\clearpage
+
+\beginappendix
+\input{sections/appendix}
+
+\end{CJK*}
+\end{document}

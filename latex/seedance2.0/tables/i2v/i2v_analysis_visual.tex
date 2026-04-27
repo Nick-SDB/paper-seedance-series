@@ -1,0 +1,203 @@
+% === 1. Prompt Abstraction ===
+\begin{table}[H]
+\centering
+\caption{Fine-grained I2V visual evaluation on prompt abstraction tasks. Rating from 1 to 5. MQ means motion quality, IP means image preservation, and VPF means video prompt following.}
+\label{tab:i2v_vis_prompt}
+\fittowidth{%
+\begin{tabular}{l cccccc}
+\toprule
+\multicolumn{1}{c}{\multirow{3}{*}{\textbf{Model}}} & \multicolumn{3}{c}{\textbf{UGC Creative / Portrait}} & \multicolumn{3}{c}{\textbf{Script-Controlled (15s)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} \\
+\midrule
+Kling 2.6~\cite{kling2p6}        & 2.33 & 3.00 & 2.33 & 2.47 & 2.73 & 2.13 \\
+Wan 2.6~\cite{wan2p6}          & 2.60 & 3.00 & 3.13 & 2.14 & 2.36 & 2.50 \\
+Veo 3.1~\cite{veo3p1}          & 2.53 & 2.87 & \textbf{3.87} & 2.58 & 2.33 & 2.33 \\
+Seedance 1.5 Pro~\cite{seedance1p5} & 2.87 & 3.07 & 3.13 & 2.80 & \underline{2.87} & 2.53 \\
+Kling 3.0~\cite{kling3.0}        & \underline{3.07} & \underline{3.27} & 2.73 & \underline{3.07} & \underline{2.87} & \underline{3.00} \\
+Seedance 2.0     & \textbf{3.40} & \textbf{3.40} & \underline{3.53} & \textbf{3.40} & \textbf{3.13} & \textbf{3.87} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Prompt Abstraction.} This category tests UGC-style creative prompts and script-controlled generation. Seedance 2.0 leads on all three metrics for script-controlled (15s) generation and on MQ and IP for UGC creative/portrait (Table~\ref{tab:i2v_vis_prompt}). The gap is largest on script-controlled (15s) generation: VPF 3.87 vs.\ Kling 3.0's 3.00 and Wan 2.6's 2.50. Veo 3.1 scores 3.87 on VPF for UGC creative/portrait---the best in that sub-category---but its MQ (2.53) and IP (2.87) are much lower. Kling 2.6 falls below 2.5 on MQ for both sub-categories, and Wan 2.6 drops to 2.14 on script-controlled MQ. Open-ended and script-based prompts remain difficult for most models; only Seedance 2.0 and Kling 3.0 consistently exceed 3.0 on MQ.
+
+% === 2. Complex Instructions ===
+\begin{table}[H]
+  \centering
+  \caption{Fine-grained I2V visual evaluation on complex instruction following. Rating from 1 to 5.}
+  \label{tab:i2v_vis_instr}
+  \fittowidth{%
+  \begin{tabular}{l ccccccccc}
+  \toprule
+  \multicolumn{1}{c}{\multirow{2}{*}{\rule{0pt}{3ex}\textbf{Model}}} & \multicolumn{3}{c}{\textbf{\makecell{New Entity\\(Size Rel.)}}} & \multicolumn{3}{c}{\textbf{\makecell{Compound\\Multi-Instr.}}} & \multicolumn{3}{c}{\textbf{\makecell{Degree\\Adverbs}}} \\
+  \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+  & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} \\
+  \midrule
+  Kling 2.6~\cite{kling2p6}        & 2.50 & 2.88 & 3.13 & 2.38 & 2.88 & 2.00 & 2.47 & 2.87 & 2.33 \\
+  Wan 2.6~\cite{wan2p6}          & 2.63 & 2.63 & 2.75 & 2.29 & 2.43 & \underline{2.57} & 2.38 & 3.00 & 2.77 \\
+  Veo 3.1~\cite{veo3p1}          & 2.50 & 2.88 & \underline{3.38} & 2.57 & 2.29 & 2.29 & 2.79 & 2.64 & 2.79 \\
+  Seedance 1.5 Pro~\cite{seedance1p5} & \underline{3.25} & 2.75 & 2.63 & 2.13 & 2.63 & 2.25 & \underline{2.80} & 3.00 & \underline{3.07} \\
+  Kling 3.0~\cite{kling3.0}        & 2.75 & \underline{3.00} & 3.00 & \underline{2.88} & \underline{3.25} & 2.50 & 2.60 & \underline{3.07} & 2.67 \\
+  Seedance 2.0     & \textbf{3.75} & \textbf{3.25} & \textbf{3.88} & \textbf{4.00} & \textbf{3.38} & \textbf{3.75} & \textbf{3.20} & \textbf{3.40} & \textbf{3.40} \\
+  \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\paragraph{Complex Instructions.} Compound multi-instruction is where Seedance 2.0 pulls furthest ahead: MQ 4.00 and VPF 3.75, outscoring Kling 3.0 by over 1.0 point on MQ (Table~\ref{tab:i2v_vis_instr}). Seedance 1.5 Pro scored 2.13/2.25 on MQ/VPF for this sub-category, so complex instruction handling improved by nearly 2 points in the 2.0 generation. Veo 3.1 reaches 3.38 on VPF for new entity tasks---close to Seedance 2.0's 3.88---but its MQ (2.50) lags, meaning it follows the instruction but produces weaker motion. Degree adverbs is the tightest sub-category: Seedance 2.0 scores 3.20/3.40/3.40 with Seedance 1.5 Pro not far behind at 2.80/3.00/3.07.
+
+% === 3. Complex Camera ===
+\begin{table}[H]
+\centering
+\caption{Fine-grained I2V visual evaluation on complex camera work. Rating from 1 to 5.}
+\label{tab:i2v_vis_camera}
+\fittowidth{%
+\begin{tabular}{l ccccccccc}
+\toprule
+\multicolumn{1}{c}{\multirow{3}{*}{\textbf{Model}}} & \multicolumn{3}{c}{\textbf{\makecell{Combined\\Shot Instr.}}} & \multicolumn{3}{c}{\textbf{\makecell{Adv. Camera\\Movement}}} & \multicolumn{3}{c}{\textbf{\makecell{Difficult Shots \&\\Special Tech.}}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+& \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} \\
+\midrule
+Kling 2.6~\cite{kling2p6}        & 2.43 & 2.93 & 2.43 & 2.29 & 2.57 & \underline{2.86} & 2.50 & \underline{3.25} & \textbf{3.38} \\
+Wan 2.6~\cite{wan2p6}          & 2.33 & 2.93 & 2.93 & 2.14 & 2.14 & 2.71 & 2.25 & 2.50 & \underline{3.00} \\
+Veo 3.1~\cite{veo3p1}          & 2.80 & 3.00 & 3.00 & \underline{2.67} & 2.50 & 2.33 & \underline{2.75} & 2.38 & 2.75 \\
+Seedance 1.5 Pro~\cite{seedance1p5} & 2.67 & \underline{3.07} & \underline{3.07} & 2.43 & \underline{2.71} & 2.57 & 2.50 & 2.63 & \underline{3.00} \\
+Kling 3.0~\cite{kling3.0}        & \underline{3.20} & \textbf{3.27} & 2.93 & \textbf{2.71} & \underline{2.71} & 2.43 & 2.63 & \underline{3.25} & 2.38 \\
+Seedance 2.0     & \textbf{3.47} & \textbf{3.27} & \textbf{3.53} & \textbf{2.71} & \textbf{3.00} & \textbf{3.14} & \textbf{3.50} & \textbf{3.88} & \underline{3.00} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Complex Camera.} Seedance 2.0 leads on MQ for all three camera sub-categories and on VPF for combined shot instructions and advanced camera movement (Table~\ref{tab:i2v_vis_camera}). On difficult shots \& special techniques, it scores 3.88 on IP---the highest single value in this table---while Kling 3.0 reaches 3.25. Kling 2.6 scores 3.38 on VPF for difficult shots---the best in that sub-category---handling special techniques better than general camera work. Advanced camera movement is the hardest sub-category: Seedance 2.0 and Kling 3.0 tie on MQ (2.71), and no model exceeds 3.14 on any metric. Camera flexibility is an area where all models have room to improve; advanced movement scores stay below 3.2 across the board.
+
+% === 4. Complex Motion ===
+\begin{table}[ht!]
+\centering
+\caption{Fine-grained I2V visual evaluation on complex motion. Rating from 1 to 5.}
+\vspace{-0.1cm}
+\label{tab:i2v_vis_motion}
+\fittowidth{%
+\begin{tabular}{l cccccccccccc}
+\toprule
+\multicolumn{1}{c}{\multirow{3}{*}{\textbf{Model}}} & \multicolumn{3}{c}{\textbf{Sports}} & \multicolumn{3}{c}{\textbf{Fine Motion}} & \multicolumn{3}{c}{\textbf{Micro-Expr. \& Emotion}} & \multicolumn{3}{c}{\textbf{Combat Visual Effects}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+& \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} \\
+\midrule
+Kling 2.6~\cite{kling2p6}        & \underline{3.00} & 3.07 & 2.53 & 2.40 & \underline{3.27} & 2.47 & 2.88 & 3.38 & 2.63 & \underline{2.63} & 2.75 & 2.50 \\
+Wan 2.6~\cite{wan2p6}          & 2.00 & 2.64 & 2.29 & 2.57 & 2.86 & \underline{3.00} & 2.38 & 2.38 & \underline{3.13} & 2.14 & 1.86 & 2.14 \\
+Veo 3.1~\cite{veo3p1}          & 2.54 & 2.92 & 2.69 & 2.57 & 3.00 & 2.79 & 3.00 & 3.00 & 3.00 & 2.50 & 2.75 & \underline{2.88} \\
+Seedance 1.5 Pro~\cite{seedance1p5} & 2.40 & 3.07 & 2.53 & 2.33 & 3.20 & 2.73 & 2.88 & 3.13 & \underline{3.13} & 2.25 & 2.63 & 2.50 \\
+Kling 3.0~\cite{kling3.0}        & 2.71 & \underline{3.29} & \underline{3.00} & \underline{2.80} & \textbf{3.47} & \underline{3.00} & \underline{3.13} & \underline{3.50} & 2.88 & 2.25 & \underline{2.88} & 2.13 \\
+Seedance 2.0     & \textbf{3.73} & \textbf{3.47} & \textbf{3.93} & \textbf{3.33} & \textbf{3.47} & \textbf{3.53} & \textbf{3.63} & \textbf{3.63} & \textbf{4.00} & \textbf{3.63} & \textbf{3.25} & \textbf{3.13} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Complex Motion.} Seedance 2.0's strongest results here are sports (MQ 3.73, VPF 3.93) and micro-expression \& emotion (VPF 4.00), as shown in Table~\ref{tab:i2v_vis_motion}. Combat visual effects shows the widest gap: Seedance 2.0 scores MQ 3.63 vs.\ Kling 3.0's 2.25 and Seedance 1.5 Pro's 2.25---a 1.38-point difference. Expression and gaze vividness improved substantially over Seedance 1.5 Pro (micro-expression MQ: 2.88 $\to$ 3.63). Kling 3.0 is competitive on fine motion IP (3.47, tying with Seedance 2.0) and micro-expression IP (3.50), preserving image identity well even when its motion quality lags. Wan 2.6 scores 1.86 on combat IP---the lowest value across all visual tables.
+
+% === 5. Complex Interaction ===
+\begin{table}[ht!]
+\centering
+\caption{Fine-grained I2V visual evaluation on complex interaction. Rating from 1 to 5.}
+\vspace{-0.1cm}
+\label{tab:i2v_vis_interaction}
+\fittowidth{%
+\begin{tabular}{l ccccccccc}
+\toprule
+\multicolumn{1}{c}{\multirow{3}{*}{\textbf{Model}}} & \multicolumn{3}{c}{\textbf{Group Motion}} & \multicolumn{3}{c}{\textbf{Same-Type Interaction}} & \multicolumn{3}{c}{\textbf{Cross-Type Interaction}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+& \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} \\
+\midrule
+Kling 2.6~\cite{kling2p6}        & 2.38 & 2.50 & \underline{2.75} & \underline{2.91} & \underline{3.36} & 2.45 & 2.88 & \underline{3.13} & 2.75 \\
+Wan 2.6~\cite{wan2p6}          & 2.13 & 2.25 & 2.50 & 2.45 & 2.82 & 2.91 & 2.38 & \underline{3.13} & 2.88 \\
+Veo 3.1~\cite{veo3p1}          & \underline{2.63} & 2.50 & \underline{2.75} & 2.40 & 2.50 & 2.90 & 3.00 & 2.88 & 3.00 \\
+Seedance 1.5 Pro~\cite{seedance1p5} & 2.50 & \underline{2.63} & \textbf{2.88} & 2.45 & 2.91 & \underline{3.18} & 2.88 & \textbf{3.25} & 3.13 \\
+Kling 3.0~\cite{kling3.0}        & 2.50 & \textbf{3.00} & 2.50 & 2.73 & 3.27 & 2.55 & \underline{3.38} & \underline{3.13} & \underline{3.63} \\
+Seedance 2.0     & \textbf{3.00} & \textbf{3.00} & \textbf{2.88} & \textbf{3.64} & \textbf{3.82} & \textbf{3.91} & \textbf{3.50} & \textbf{3.25} & \textbf{4.00} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Complex Interaction.} Same-type interaction (MQ 3.64, IP 3.82, VPF 3.91) and cross-type interaction (VPF 4.00) are Seedance 2.0's strongest results in Table~\ref{tab:i2v_vis_interaction}. Group motion is hard for everyone---Seedance 2.0 scores 3.00/3.00/2.88, and most competitors hover near 2.5. Kling 3.0 scores 3.63 on cross-type VPF, close to Seedance 2.0's 4.00, and 3.38 on MQ, handling inter-species or human-object interactions reasonably well. Kling 2.6 scores 3.36 on same-type IP but lags on MQ (2.91) and VPF (2.45).
+
+% === 6. Creative ===
+\begin{table}[ht!]
+    \centering
+    \caption{Fine-grained I2V visual evaluation on creative generation. Rating from 1 to 5.}
+    \vspace{-0.1cm}
+    \label{tab:i2v_vis_creative}
+    \fittowidth{%
+    \begin{tabular}{l cccccccccccc}
+    \toprule
+    \multicolumn{1}{c}{\multirow{2}{*}{\rule{0pt}{3ex}\textbf{Model}}} & \multicolumn{3}{c}{\textbf{\makecell{Counter-\\Reality}}} & \multicolumn{3}{c}{\textbf{\makecell{Design\\Instructions}}} & \multicolumn{3}{c}{\textbf{\makecell{Visual Effects\\(Transformation)}}} & \multicolumn{3}{c}{\textbf{Holidays}} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+    & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} \\
+    \midrule
+    Kling 2.6~\cite{kling2p6}        & 2.36 & 2.71 & 2.57 & 2.20 & \underline{2.80} & 2.20 & 2.43 & 2.57 & 2.71 & 2.43 & 2.86 & 2.71 \\
+    Wan 2.6~\cite{wan2p6}          & 2.08 & 2.08 & 2.54 & 2.47 & 2.60 & 2.53 & 2.13 & 2.50 & 2.75 & 2.00 & 2.25 & 2.75 \\
+    Veo 3.1~\cite{veo3p1}          & \underline{2.43} & 2.57 & \underline{2.86} & \underline{2.67} & 2.60 & \textbf{2.93} & \underline{3.00} & 2.50 & \underline{3.38} & 2.50 & 2.00 & 2.38 \\
+    Seedance 1.5 Pro~\cite{seedance1p5} & 2.27 & \underline{2.80} & 2.40 & 2.33 & 2.60 & 2.20 & 2.75 & 2.88 & 3.25 & 2.38 & \underline{2.88} & 2.38 \\
+    Kling 3.0~\cite{kling3.0}        & 2.27 & \textbf{3.07} & 2.47 & 2.60 & \textbf{2.87} & 2.33 & 2.63 & \underline{3.13} & 2.50 & \underline{2.71} & 2.86 & \underline{3.00} \\
+    Seedance 2.0     & \textbf{2.93} & \textbf{3.07} & \textbf{3.07} & \textbf{3.13} & \textbf{2.87} & \underline{2.87} & \textbf{3.50} & \textbf{3.38} & \textbf{3.50} & \textbf{3.00} & \textbf{3.00} & \textbf{3.38} \\
+    \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\paragraph{Creative.} Seedance 2.0 leads on MQ for all four creative sub-categories (Table~\ref{tab:i2v_vis_creative}), with visual effects (transformation) as its best at 3.50/3.38/3.50. Realistic and 3D visual effects render fluidly, and the model preserves special art styles (felt, oil painting, Chinese gongbi) while matching motion to the style. Veo 3.1 is close on VPF for visual effects (3.38) and design instructions (2.93), but its MQ trails. Holidays is weak for most models---Veo 3.1 drops to 2.00 on IP, Wan 2.6 to 2.00/2.25. No model besides Seedance 2.0 exceeds 3.50 on any metric in this category.
+
+% === 7. Physical Laws ===
+\begin{table}[H]
+\centering
+\caption{Fine-grained I2V visual evaluation on physical laws. Rating from 1 to 5.}
+\vspace{-0.1cm}
+\label{tab:i2v_vis_physics}
+\fittowidth{%
+\begin{tabular}{l ccccccccc}
+\toprule
+\multicolumn{1}{c}{\multirow{3}{*}{\textbf{Model}}} & \multicolumn{3}{c}{\textbf{Natural Phenomena}} & \multicolumn{3}{c}{\textbf{Physical Phen. (Prof.)}} & \multicolumn{3}{c}{\textbf{Physical Feedback (Daily)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+& \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} \\
+\midrule
+Kling 2.6~\cite{kling2p6}        & 2.67 & 3.11 & 2.67 & 2.57 & \textbf{3.50} & 2.50 & 2.29 & 2.86 & 2.50 \\
+Wan 2.6~\cite{wan2p6}          & 2.38 & 2.00 & 2.88 & 2.38 & 2.77 & 2.54 & 2.27 & 2.80 & 2.67 \\
+Veo 3.1~\cite{veo3p1}          & 2.67 & 2.56 & 2.78 & \underline{2.79} & 3.00 & \underline{3.07} & 2.46 & 2.92 & 2.69 \\
+Seedance 1.5 Pro~\cite{seedance1p5} & 2.33 & 2.89 & 2.56 & 2.14 & 3.07 & 2.36 & 2.13 & 2.93 & \underline{2.80} \\
+Kling 3.0~\cite{kling3.0}        & \underline{3.00} & \textbf{3.56} & \underline{3.00} & 2.64 & \underline{3.36} & 2.93 & \underline{2.73} & \textbf{3.13} & 2.73 \\
+Seedance 2.0     & \textbf{3.33} & \underline{3.44} & \textbf{3.33} & \textbf{3.14} & \underline{3.36} & \textbf{3.36} & \textbf{2.87} & \underline{3.07} & \textbf{2.93} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Physical Laws.} Seedance 2.0 leads on MQ across all three physical laws sub-categories (Table~\ref{tab:i2v_vis_physics}), scoring 2.87--3.33. Kling 3.0 outscores Seedance 2.0 on IP for natural phenomena (3.56 vs.\ 3.44) and ties on professional phenomena (3.36)---one of the few areas where a competitor beats Seedance 2.0 on a specific metric. Kling 2.6 scores 3.50 on professional phenomena IP, its highest value in any visual table, though its MQ (2.57) and VPF (2.50) stay low. Physical laws is difficult across the board: Seedance 1.5 Pro scores below 2.4 on MQ for all three sub-categories, and motion stability during physics simulations remains a challenge for every model.
+
+% === 8. Complex Reference ===
+\begin{table}[H]
+\centering
+\caption{Fine-grained I2V visual evaluation on complex reference images. Rating from 1 to 5.}
+\label{tab:i2v_vis_reference}
+\fittowidth{%
+\begin{tabular}{l cccccc}
+\toprule
+\multicolumn{1}{c}{\multirow{2}{*}{\rule{0pt}{3ex}\textbf{Model}}} & \multicolumn{3}{c}{\textbf{\makecell{High Information\\Density}}} & \multicolumn{3}{c}{\textbf{\makecell{Multi-Ethnicity /\\Skin Tone}}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& \textbf{MQ} & \textbf{IP} & \textbf{VPF} & \textbf{MQ} & \textbf{IP} & \textbf{VPF} \\
+\midrule
+Kling 2.6~\cite{kling2p6}        & 2.67 & 3.07 & 3.00 & 2.60 & 3.07 & 2.73 \\
+Wan 2.6~\cite{wan2p6}          & 2.20 & 2.53 & 3.00 & 2.57 & 3.00 & 2.71 \\
+Veo 3.1~\cite{veo3p1}          & 2.67 & 2.80 & 2.87 & 2.82 & 2.45 & 2.64 \\
+Seedance 1.5 Pro~\cite{seedance1p5} & 2.67 & 3.00 & \underline{3.13} & 2.73 & 3.00 & \underline{3.00} \\
+Kling 3.0~\cite{kling3.0}        & \underline{2.87} & \underline{3.33} & \underline{3.13} & \underline{3.21} & \textbf{3.43} & 2.93 \\
+Seedance 2.0     & \textbf{3.40} & \textbf{3.40} & \textbf{3.73} & \textbf{3.47} & \underline{3.33} & \textbf{3.53} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Complex Reference.} Seedance 2.0 leads on MQ and VPF for both complex reference sub-categories, and on IP for high information density (Table~\ref{tab:i2v_vis_reference}). High information density VPF (3.73) outscores Kling 3.0 (3.13) by 0.60 points. Kling 3.0 outscores Seedance 2.0 on multi-ethnicity IP (3.43 vs.\ 3.33), one of the few metrics where a competitor takes the lead. The visual average confirms the overall ranking: Seedance 2.0 leads on MQ (3.35), IP (3.31), and VPF (3.46). Kling 3.0 is second on IP (3.18) and third on VPF (2.78), ahead of Seedance 1.5 Pro (2.77). Wan 2.6 ranks last on MQ (2.32) and IP (2.61).

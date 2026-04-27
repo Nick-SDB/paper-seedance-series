@@ -1,0 +1,65 @@
+{
+   "sources" : [
+      {
+         "usage" : "toplevel",
+         "filename" : "paper.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/i2v_arena.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/i2va_arena.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/r2v_visualization.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/t2v_arena.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/t2va_arena.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "main.bib"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "paper.bbl"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "please_readme.txt"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sections/appendix.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "seed/ByteSans-Bold.ttf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "seed/ByteSans-Medium.ttf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "seed/bytesans.tfm"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "seed/bytesansmedium.tfm"
+      }
+   ],
+   "spec_version" : 1,
+   "texlive_version" : "2025",
+   "process" : {
+      "compiler" : "pdflatex"
+   }
+}

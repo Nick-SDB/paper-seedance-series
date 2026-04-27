@@ -1,0 +1,31 @@
+\begin{table}[ht!]
+  \centering
+  \caption{T2V detailed Audio Prompt Following evaluation results across fine-grained categories. Rating
+  from 1 to 5, with higher scores indicating better performance.}
+  \label{tab:t2v_audio_adherence_detailed}
+  \fittowidth{%
+  \begin{tabular}{lcccccc}
+  \toprule
+  \textbf{Category} & \textbf{Kling 2.6}~\cite{kling2p6} & \textbf{Kling 3.0}~\cite{kling3.0} & \textbf{Sora2 Pro}~\cite{sora2} & \textbf{Veo3.1}~\cite{veo3p1} & \textbf{Seedance 1.5}~\cite{seedance1p5} & \textbf{Seedance 2.0} \\
+  \midrule
+  Chinese Dialect / Accent        & 1.23 & \underline{1.86} & \underline{1.86} & 1.20 & 1.82 & \textbf{2.91} \\
+  Chinese Multi-Person Dialogue   & 2.00 & \underline{2.79} & 2.21 & 1.80 & 2.36 & \textbf{3.29} \\
+  Chinese Variety Show Voice      & 2.00 & 2.29 & \underline{2.71} & 1.57 & 2.43 & \textbf{3.29} \\
+  Chinese Opera                   & 1.63 & 2.13 & \underline{2.33} & 1.29 & 1.75 & \textbf{3.50} \\
+  English                         & 2.25 & 3.33 & \underline{3.64} & 3.00 & 3.25 & \textbf{4.25} \\
+  Minority Languages              & 1.03 & 2.18 & 3.12 & 2.61 & \underline{3.26} & \textbf{3.74} \\
+  Singing / Rap                   & 3.14 & 3.43 & \underline{3.67} & 2.17 & 2.14 & \textbf{3.71} \\
+  Spatial Scene                   & 2.71 & \underline{2.86} & 2.71 & 2.50 & \underline{2.86} & \textbf{3.29} \\
+  Off-Screen Voice                & 2.57 & \textbf{3.14} & \underline{3.00} & 1.83 & 2.71 & \textbf{3.14} \\
+  Non-Verbal Voice                & 2.00 & 2.00 & 2.89 & 2.33 & \underline{3.00} & \textbf{3.67} \\
+  Voice + Action Interaction      & 2.57 & 3.21 & \underline{3.50} & 2.33 & 3.21 & \textbf{3.86} \\
+  Object Interaction Sound        & 2.41 & 2.00 & \underline{2.53} & \underline{2.53} & \underline{2.53} & \textbf{3.29} \\
+  Animal Sound                    & 1.64 & 2.64 & \underline{2.77} & 2.21 & 2.50 & \textbf{3.86} \\
+  Ambient / Background Sound      & 2.44 & 2.67 & \underline{3.22} & 2.38 & 2.78 & \textbf{3.89} \\
+  Special Effects (ASMR, etc.)    & 2.18 & 2.35 & \underline{3.29} & 2.14 & 2.94 & \textbf{3.47} \\
+  Instruments \& Audio            & 2.58 & 3.11 & \underline{3.61} & 3.06 & 2.79 & \textbf{3.89} \\
+  Dual-Channel Audio              & 2.71 & 2.57 & \underline{2.86} & 2.17 & 2.43 & \textbf{3.29} \\
+  \bottomrule
+  \end{tabular}%
+  }
+\end{table}

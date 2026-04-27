@@ -1,0 +1,88 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Esser et~al.(2024)Esser, Kulal, Blattmann, Entezari, M{\"u}ller, Saini, Levi, Lorenz, Sauer, Boesel, et~al.]{esser2024scaling}
+Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas M{\"u}ller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, et~al.
+\newblock Scaling rectified flow transformers for high-resolution image synthesis.
+\newblock In \emph{Forty-first international conference on machine learning}, 2024.
+
+\bibitem[Gao et~al.(2025{\natexlab{a}})Gao, Gong, Guo, Hou, Lai, Li, Li, Lian, Liao, Liu, et~al.]{gao2025seedream}
+Yu~Gao, Lixue Gong, Qiushan Guo, Xiaoxia Hou, Zhichao Lai, Fanshi Li, Liang Li, Xiaochen Lian, Chao Liao, Liyang Liu, et~al.
+\newblock Seedream 3.0 technical report.
+\newblock \emph{arXiv preprint arXiv:2504.11346}, 2025{\natexlab{a}}.
+
+\bibitem[Gao et~al.(2025{\natexlab{b}})Gao, Guo, Hoang, Huang, Jiang, Kong, Li, Li, Li, Li, et~al.]{gao2025seedance}
+Yu~Gao, Haoyuan Guo, Tuyen Hoang, Weilin Huang, Lu~Jiang, Fangyuan Kong, Huixia Li, Jiashi Li, Liang Li, Xiaojie Li, et~al.
+\newblock Seedance 1.0: Exploring the boundaries of video generation models.
+\newblock \emph{arXiv preprint arXiv:2506.09113}, 2025{\natexlab{b}}.
+
+\bibitem[Geng et~al.(2025)Geng, Deng, Bai, Kolter, and He]{geng2025mean}
+Zhengyang Geng, Mingyang Deng, Xingjian Bai, J~Zico Kolter, and Kaiming He.
+\newblock Mean flows for one-step generative modeling.
+\newblock \emph{arXiv preprint arXiv:2505.13447}, 2025.
+
+\bibitem[Gong et~al.(2025)Gong, Hou, Li, Li, Lian, Liu, Liu, Liu, Lu, Shi, et~al.]{gong2025seedream}
+Lixue Gong, Xiaoxia Hou, Fanshi Li, Liang Li, Xiaochen Lian, Fei Liu, Liyang Liu, Wei Liu, Wei Lu, Yichun Shi, et~al.
+\newblock Seedream 2.0: A native chinese-english bilingual image generation foundation model.
+\newblock \emph{arXiv preprint arXiv:2503.07703}, 2025.
+
+\bibitem[Kong et~al.(2024)Kong, Tian, Zhang, Min, Dai, Zhou, Xiong, Li, Wu, Zhang, et~al.]{kong2024hunyuanvideo}
+Weijie Kong, Qi~Tian, Zijian Zhang, Rox Min, Zuozhuo Dai, Jin Zhou, Jiangfeng Xiong, Xin Li, Bo~Wu, Jianwei Zhang, et~al.
+\newblock Hunyuanvideo: A systematic framework for large video generative models.
+\newblock \emph{arXiv preprint arXiv:2412.03603}, 2024.
+
+\bibitem[Liu et~al.(2025)Liu, Liu, Liang, Li, Liu, Wang, Wan, Zhang, and Ouyang]{liu2025flow}
+Jie Liu, Gongye Liu, Jiajun Liang, Yangguang Li, Jiaheng Liu, Xintao Wang, Pengfei Wan, Di~Zhang, and Wanli Ouyang.
+\newblock Flow-grpo: Training flow matching models via online rl.
+\newblock \emph{arXiv preprint arXiv:2505.05470}, 2025.
+
+\bibitem[Ren et~al.(2025)Ren, Xia, Lu, Zhang, Wu, Xie, Wang, and Xiao]{ren2025hyper}
+Yuxi Ren, Xin Xia, Yanzuo Lu, Jiacheng Zhang, Jie Wu, Pan Xie, Xing Wang, and Xuefeng Xiao.
+\newblock Hyper-sd: Trajectory segmented consistency model for efficient image synthesis.
+\newblock \emph{Advances in Neural Information Processing Systems}, 37:\penalty0 117340--117362, 2025.
+
+\bibitem[Seedream et~al.(2025)Seedream, Chen, Gao, Gong, Guo, Guo, Guo, Hou, Huang, Huang, et~al.]{seedream2025seedream}
+Team Seedream, Yunpeng Chen, Yu~Gao, Lixue Gong, Meng Guo, Qiushan Guo, Zhiyao Guo, Xiaoxia Hou, Weilin Huang, Yixuan Huang, et~al.
+\newblock Seedream 4.0: Toward next-generation multimodal image generation.
+\newblock \emph{arXiv preprint arXiv:2509.20427}, 2025.
+
+\bibitem[Shao et~al.(2025)Shao, Xia, Yang, Ren, Wang, and Xiao]{shao2025rayflow}
+Huiyang Shao, Xin Xia, Yuhong Yang, Yuxi Ren, Xing Wang, and Xuefeng Xiao.
+\newblock Rayflow: Instance-aware diffusion acceleration via adaptive flow trajectories.
+\newblock \emph{arXiv preprint arXiv:2503.07699}, 2025.
+
+\bibitem[Wan et~al.(2025)Wan, Wang, Ai, Wen, Mao, Xie, Chen, Yu, Zhao, Yang, et~al.]{wan2025wan}
+Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di~Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et~al.
+\newblock Wan: Open and advanced large-scale video generative models.
+\newblock \emph{arXiv preprint arXiv:2503.20314}, 2025.
+
+\bibitem[Wu et~al.(2025{\natexlab{a}})Wu, Zou, Li, Huang, Yang, Tan, Peng, Wu, Xiong, Jiang, et~al.]{wu2025hunyuanvideo}
+Bing Wu, Chang Zou, Changlin Li, Duojun Huang, Fang Yang, Hao Tan, Jack Peng, Jianbing Wu, Jiangfeng Xiong, Jie Jiang, et~al.
+\newblock Hunyuanvideo 1.5 technical report.
+\newblock \emph{arXiv preprint arXiv:2511.18870}, 2025{\natexlab{a}}.
+
+\bibitem[Wu et~al.(2025{\natexlab{b}})Wu, Li, Zhou, Lin, Gao, Yan, Yin, Bai, Xu, Chen, et~al.]{wu2025qwen}
+Chenfei Wu, Jiahao Li, Jingren Zhou, Junyang Lin, Kaiyuan Gao, Kun Yan, Sheng-ming Yin, Shuai Bai, Xiao Xu, Yilei Chen, et~al.
+\newblock Qwen-image technical report.
+\newblock \emph{arXiv preprint arXiv:2508.02324}, 2025{\natexlab{b}}.
+
+\bibitem[Wu et~al.(2025{\natexlab{c}})Wu, Gao, Ye, Li, Li, Guo, Liu, Xue, Hou, Liu, et~al.]{wu2025rewarddance}
+Jie Wu, Yu~Gao, Zilyu Ye, Ming Li, Liang Li, Hanzhong Guo, Jie Liu, Zeyue Xue, Xiaoxia Hou, Wei Liu, et~al.
+\newblock Rewarddance: Reward scaling in visual generation.
+\newblock \emph{arXiv preprint arXiv:2509.08826}, 2025{\natexlab{c}}.
+
+\bibitem[Xue et~al.(2025)Xue, Wu, Gao, Kong, Zhu, Chen, Liu, Liu, Guo, Huang, et~al.]{xue2025dancegrpo}
+Zeyue Xue, Jie Wu, Yu~Gao, Fangyuan Kong, Lingting Zhu, Mengzhao Chen, Zhiheng Liu, Wei Liu, Qiushan Guo, Weilin Huang, et~al.
+\newblock Dancegrpo: Unleashing grpo on visual generation.
+\newblock \emph{arXiv preprint arXiv:2505.07818}, 2025.
+
+\bibitem[Zhang et~al.(2024)Zhang, Wu, Ren, Xia, Kuang, Xie, Li, Xiao, Zheng, Fu, et~al.]{zhang2024unifl}
+Jiacheng Zhang, Jie Wu, Yuxi Ren, Xin Xia, Huafeng Kuang, Pan Xie, Jiashi Li, Xuefeng Xiao, Min Zheng, Lean Fu, et~al.
+\newblock Unifl: Improve stable diffusion via unified feedback learning.
+\newblock \emph{arXiv preprint arXiv:2404.05595}, 2024.
+
+\end{thebibliography}

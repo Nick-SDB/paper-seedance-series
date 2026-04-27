@@ -1,0 +1,23 @@
+\section{Model Design}
+
+
+\subsection{Variational Autoencoder}
+Variational Autoencoders (VAEs)~\citep{Kingma2013AutoEncodingVB} play a pivotal role in reducing the computational burden of diffusion models by compressing high-dimensional raw signals into compact latent representations, thereby facilitating efficient training and inference. The proposed \model leverages two distinct VAE models to handle multimodal data. Specifically, we adopt the pre-trained 3D video VAE from Seedance 1.0 to compress visual data, and develop a universal audio VAE that efficiently compresses complex audio encompassing speech, sound effects, and music.
+
+\subsection{Diffusion Transformer}
+\begin{figure*}[th]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/model.png}
+\caption{The proposed diffusion transformer model of \model.}
+\label{fig: model}
+\end{figure*}
+
+The proposed diffusion transformer architecture of \model is constructed upon the MMDiT architecture \cite{esser2024scaling}, as illustrated in Figure \ref{fig: model}. To accelerate convergence, the system employs a dual-branch topology. Specifically, we initialize the video branch using weights from the pre-trained Seedance 1.0 Pro model, while the MMDiT-based audio branch is pre-trained from scratch to serve as a robust initialization. To facilitate the synthesis of multimodal representations, we introduce specialized cross-modal joint modules that interconnect the two DiT backbones. During joint training, the video DiT processes visual and textual inputs, while the audio DiT concurrently handles auditory and textual data. The joint modules function as a structural bridge, enabling the effective learning of cross-modality information. During training, the parameters of all modules are trained.
+
+\subsection{Diffusion Refiner}
+For high-resolution audio-video generation, we employ a cascaded diffusion framework analogous to Seedance 1.0, distinguished primarily by the integration of an additional audio signal input to support joint generation.
+
+
+\subsection{Prompt Engineering (PE)}
+\label{sec:pe}
+The role of the Prompt Engineering model is to understand the content and intention of users' input (user prompt) and convert it into a Caption-style format recognizable by the DiT model. We sampled a large amount of high-quality data from the Continue Training (CT) and Supervised Fine-Tuning (SFT) stages, spanning multiple domains. Based on the caption model, we trained the model to acquire rewriting capabilities for Image-to-Video (I2V) and Text-to-Video (T2V) tasks. To enhance the model's performance in the test time, we manually annotated a batch of data with rich expressiveness and narrative qualities. This enables the model to demonstrate more comprehensive and reasonable creative capabilities under crude and generalized user prompts.

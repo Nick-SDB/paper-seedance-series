@@ -1,0 +1,93 @@
+{
+   "sources" : [
+      {
+         "usage" : "toplevel",
+         "filename" : "paper.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/all_rader.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/model.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/reward.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "logo/bytedance-logo-old.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "logo/bytedance-logo.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "main.bib"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "paper.bbl"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sections/Conclusion.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sections/Data.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sections/Inference_Acceleration.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sections/Model_Design.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sections/Model_Optimization.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sections/Model_Train.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sections/infrastructure.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "seed.cls"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "seed/ByteSans-Bold.ttf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "seed/ByteSans-Medium.ttf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "seed/bytesans.tfm"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "seed/bytesansmedium.tfm"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "t2v_abs.png"
+      }
+   ],
+   "spec_version" : 1,
+   "texlive_version" : "2025",
+   "process" : {
+      "compiler" : "pdflatex"
+   }
+}

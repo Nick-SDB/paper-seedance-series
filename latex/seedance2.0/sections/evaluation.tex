@@ -1,0 +1,257 @@
+\section{Evaluation}
+
+\subsection{Overview}
+To objectively and comprehensively assess the overall capabilities of Seedance 2.0 in multi-modal scenarios, our team collaborated with experts from the media industry to establish a comprehensive evaluation benchmark and corresponding evaluation protocols. The benchmark covers audio-video generation, reference-based generation, and video editing scenarios. This evaluation focuses on the model’s performance across core dimensions: multi-modal reference-based generation, complex audio-video instruction following, complex motion stability, professional cinematographic language expression, audio and video expressiveness, and audio-visual integrated alignment. As shown in Figure~\ref{fig:overall_radar}, Seedance 2.0 achieves the highest scores across all evaluated dimensions in Text-to-Video (T2V), Image-to-Video (I2V), and Reference-to-Video (R2V) tasks, demonstrating comprehensive leading performance over current competing models.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/overall_radar.pdf}
+    \caption{Overall performance comparison across T2V, I2V, and R2V tasks. Seedance 2.0 achieves comprehensive leading performance over all competing models across every evaluated dimension in all three generation tasks.}
+    \label{fig:overall_radar}
+\end{figure}
+
+
+\textbf{Text-to-Video and Image-to-Video Evaluation.} In video generation tasks, Seedance 2.0 delivers competitive leading performance in the industry. Marked improvements have been achieved in motion stability, instruction following capability, and visual aesthetics. The model effectively mitigates common structural inaccuracies and visual artifacts, generating smooth and nuanced complex motions. It can accurately render high-tension large-scale movements and subtle micro-expressions, while supporting professional-level combined camera movements and narrative rhythm control.
+For long scripts and open-ended instructions, the model can respond appropriately and deliver reasonable generation outputs. Meanwhile, the generated videos exhibit notable cinematic aesthetics, with well-rendered object textures, lighting and composition, as well as costume, makeup and prop design.
+In the audio domain, Seedance 2.0 maintains strong performance with substantial improvements in audio expressiveness. Its dual-channel audio output presents rich and nuanced layers, and can generate sound effects or melodies that align well with the context described in the prompts. Compared with the previous version, the model delivers an enhanced audio-visual integrated experience, with tighter alignment between dialogue lines, sound effects, background audio, and visual content. Meanwhile, the instruction following accuracy for Chinese dialects, traditional opera, and singing scenarios is significantly improved.
+
+\textbf{Multi-modal Reference-Based Generation Evaluation.}
+Seedance 2.0 achieves competitive leading comprehensive performance in reference-based generation tasks. The model supports a more comprehensive range of reference-based tasks, covering multiple creative scenarios including multi-modal reference-based generation, video editing, and video continuation. Meanwhile, it demonstrates advantages in the depth of understanding and response accuracy for reference content. Specifically, in video editing tasks, Seedance 2.0 delivers more complete instruction following and more photorealistic visual outputs compared with peer models.
+In terms of generation consistency, the model achieves favorable performance in subject appearance and voice restoration, with particularly notable advantages in maintaining reference consistency for action logic, special effect styles, and plot narrative. Despite these strengths, there is still room for optimization in multi-subject consistency, text restoration accuracy, and the performance of complex editing tasks.
+
+We evaluate Seedance 2.0 on three generation tasks---T2V (Text-to-Video), I2V (Image-to-Video), and R2V (Reference-to-Video)---against current commercial video generation models. Seedance 2.0 ranks first across all video and audio dimensions on every task.
+
+On video, the main advances are: (1) Stability---fewer deformations and structural issues; complex actions are fluid; multilingual text generation and preservation are relatively strong. (2) Vividness---sports, combat, and other high-amplitude actions carry strong momentum; facial expressions and gaze are emotionally engaging; the model produces professional-level camera movements, dynamic editing, and narrative pacing. (3) Instruction following---long-script prompts are executed with reasonable precision, multi-shot and multi-angle instructions are followed accurately, and open-ended prompts receive appropriate creative interpretation; multiple art styles are supported; in I2V, special art styles from the reference image are preserved while adapting subject motion to match. (4) Visual realism---object materials look authentic, lighting, composition, and character texture improve notably, and costume and prop design is polished.
+
+On audio: (1) Expressiveness---audio is detailed and layered, with dual-channel support; melodies and tones match the prompt context, and the audio dimension adds to the emotional impact of the video. (2) Audio-visual sync---lip movements match the visual, dialogue, sound effects, and background audio align well, and beat-matching between audio and video is strong. (3) Audio instruction following---Chinese dialects (Sichuan, Northeastern, Cantonese), opera, and singing improve markedly over the previous version; singing, rap, and instrumental performance are consistent, with melodies adapted to the prompt context.
+
+Areas for improvement remain: minor deformation artifacts, motion plausibility in edge cases, high-frequency visual noise, audio distortion and noise, and lip-sync errors in multi-speaker scenes. The following subsections present detailed results for each task.
+
+
+\subsection{Evaluation Framework}
+
+To prepare the model for production deployment, we upgraded our evaluation framework to SeedVideoBench 2.0. The new version adds multimodal generation, narrative quality, and multilingual coverage to the evaluation scope, and refines how audio expressiveness is assessed. We also brought in expert evaluators from advertising and game production to provide subjective ratings, with a focus on narrative and aesthetic quality.
+
+\subsubsection{SeedVideoBench 2.0}
+
+Two main changes define the new framework. First, a multimodal task evaluation system that formally defines multimodal task following and generation consistency, while also covering baseline generation quality (prompt following, motion quality) in multimodal settings. Second, we split evaluation into objective and subjective tracks. Objective metrics like motion stability---use automated pipelines. Subjective metrics like aesthetics---go through blind expert review. Separately, we ran a realism study: evaluators tried to tell Seedance 2.0 outputs apart from real video clips. The results fed back into our aesthetic tuning process.
+
+The multimodal task evaluation module and the narrative assessment module saw the largest changes from the previous version. \textbf{Multimodal Task Following} measures instruction-following accuracy across reference, editing, and extension scenarios, broken into dozens of fine-grained task types (subject identity, motion, style, etc.). Most models have limited multimodal coverage, which forces users to probe capability boundaries through trial and error; these metrics make the boundaries explicit. Specifically, the evaluation covers four task groups:
+\begin{itemize}[leftmargin=0.5cm]
+  \item \textit{Reference tasks:} subject, motion, visual-effects, and style reference generation.
+  \item \textit{Editing tasks:} subject, style, scene, and audio content editing.
+  \item \textit{Extension tasks:} plot continuation and seamless extension, both forward and backward on the timeline.
+  \item \textit{Combination tasks:} paired evaluations that match real workflows---e.g., swapping a video subject with a reference image (reference + editing combined).
+\end{itemize}
+\noindent \textbf{Consistency} captures how closely generated content matches the reference input (reference alignment) and how well non-edited regions survive during editing (editing consistency). We built specialized datasets covering subject, motion, scene, style, and audio, with sample distributions tuned to minimize variance at small evaluation budgets.
+
+On the video metrics side, SeedVideoBench 1.5 already tracked vividness; version 2.0 adds finer \textbf{narrative quality} metrics alongside the existing vividness and aesthetics dimensions. Unlike motion quality, which can be measured more objectively, narrative quality is inherently subjective---it asks whether the overall narrative reads as coherent, whether character performances and visual effects carry emotional weight, and whether the aesthetic choices fit the content. We evaluate it along three sub-dimensions:
+
+\begin{itemize}[leftmargin=0.5cm]
+  \item \textit{Cinematographic language:} does the camerawork support the story? We assess shot logic and expressiveness, looking for problems like redundant coverage, axis-crossing (180-degree rule violations), mismatched shot sizes, and uneven pacing.
+  \item \textit{Plot design:} can the model take a vague or brief prompt and produce something both coherent and engaging?
+  \item \textit{Stylistic aesthetics:} do the visuals have a considered look? This covers lighting, framing, composition, and color grading, plus whether characters, costumes, props, and sets hold together aesthetically.
+\end{itemize}
+
+Unless otherwise noted, all evaluation results reported in the following sections are obtained using SeedVideoBench 2.0.
+% The exception is Section~\ref{sec:aa_arena} (Artificial Analysis Arena Results), which reports rankings from an independent third-party benchmarking platform.
+
+% \subsubsection{Artificial Analysis Arena Results}
+% \label{sec:aa_arena}
+% Artificial Analysis~\cite{aa_arena} is a leading benchmarking platform for AI models. It offers dynamic leaderboards that evaluate models based on key metrics such as output quality, generation speed, and cost, providing an objective comparison of state-of-the-art AI systems. The Text-to-Video and Image-to-Video leaderboards allow users to anonymously compare the generated videos from different models. This ensures fairness, as users vote on videos generated using identical prompts without knowing what the models are. Models are ranked using an ELO scoring system, which reflects user preferences to some extent.
+
+% As shown in Figures~\ref{fig:t2va_arena} and~\ref{fig:i2va_arena}, Dreamina Seedance 2.0 720p, developed by ByteDance Seed, achieves the top position on both the Text-to-Video and Image-to-Video leaderboards with audio generation. In the Text-to-Video with Audio task, Seedance 2.0 attains an ELO score of 1,211, outperforming the second-ranked SkyReels V4~\cite{skyreelsv4} by a substantial margin of 78 points. In the Image-to-Video with Audio task, Seedance 2.0 achieves an ELO score of 1,167, surpassing the second-ranked SkyReels V4 by 88 points.
+% As shown in Figures~\ref{fig:t2v_arena} and~\ref{fig:i2v_arena}, Seedance 2.0 continues to rank first in the audio-free settings. In the Text-to-Video task, it attains an ELO score of 1,269, surpassing the second-ranked Kling 3.0 1080p (Pro) by 21 points. In the Image-to-Video task, it achieves an ELO score of 1,351, leading the second-ranked PixVerse V6~\cite{pixverse} by 5 points. Notably, Seedance 2.0 has already accumulated 6,837 and 3,468 human preference votes in the two tasks, respectively, demonstrating both strong user engagement and robust statistical reliability. Across all four leaderboards, Seedance 2.0 consistently ranks first, underscoring its comprehensive superiority over existing state-of-the-art video generation models.
+
+% \clearpage
+% \begin{figure}[H]
+%     \centering
+%     \begin{subfigure}{\textwidth}
+%         \centering
+%         \includegraphics[width=1.0\textwidth]{figures/t2va_arena.pdf}
+%         \caption{Text-to-Video generation leaderboard (with audio).}
+%         \label{fig:t2va_arena}
+%     \end{subfigure}
+%     \vspace{0.3em}
+%     \begin{subfigure}{\textwidth}
+%         \centering
+%         \includegraphics[width=1.0\textwidth]{figures/i2va_arena.pdf}
+%         \caption{Image-to-Video generation leaderboard (with audio).}
+%         \label{fig:i2va_arena}
+%     \end{subfigure}
+%     \vspace{0.3em}
+%     \begin{subfigure}{\textwidth}
+%         \centering
+%         \includegraphics[width=1.0\textwidth]{figures/t2v_arena.pdf}
+%         \caption{Text-to-Video generation leaderboard (without audio).}
+%         \label{fig:t2v_arena}
+%     \end{subfigure}
+%     \vspace{0.3em}
+%     \begin{subfigure}{\textwidth}
+%         \centering
+%         \includegraphics[width=1.0\textwidth]{figures/i2v_arena.pdf}
+%         \caption{Image-to-Video generation leaderboard (without audio).}
+%         \label{fig:i2v_arena}
+%     \end{subfigure}
+%     \vspace{-0.5cm}
+%     \caption{Leaderboards on video generation tasks with and without audio. (Accessed: April 4, 2026, Eastern Time)}
+%     \label{fig:arena_leaderboards_all}
+% \end{figure}
+% \clearpage
+
+
+\subsubsection{Arena.AI Results}
+
+\label{sec:ai_arena}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{figures/t2v_aiarena.pdf}
+        \caption{Text-to-Video generation leaderboard.}
+        \label{fig:t2va_aiarena}
+    \end{subfigure}
+    \vspace{1em}
+    \begin{subfigure}{\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{figures/i2v_aiarena.pdf}
+        \caption{Image-to-Video generation leaderboard.}
+        \label{fig:i2va_aiarena}
+    \end{subfigure}
+    \caption{Leaderboards on Arena.AI (Accessed: April 8, 2026, Eastern Time).}
+    \label{fig:aiarena_leaderboards_all}
+\end{figure}
+
+Arena (formerly LMArena)~\cite{aiarena}, created by researchers from UC Berkeley, is a community-powered platform that evaluates AI models through real-world user preferences. For video generation, users are presented with outputs from two anonymous models side-by-side and vote for the one they prefer, producing an Elo-style leaderboard that reflects genuine human judgment at scale. Unlike automated benchmarks that rely on metrics such as FVD or CLIPScore, Arena captures holistic human preferences encompassing visual quality, motion realism, temporal coherence, and prompt adherence in a single unified ranking.
+
+As shown in Figure~\ref{fig:aiarena_leaderboards_all}, our Dreamina Seedance 2.0 720p ranks \#1 on both the Text-to-Video and Image-to-Video leaderboards, with Elo scores of 1450 ($\pm$15) and 1449 ($\pm$11) respectively. On T2V (Figure~\ref{fig:t2va_aiarena}), it leads the second-place veo-3.1-audio-1080p by 79 points; on I2V (Figure~\ref{fig:i2va_aiarena}), it leads grok-imagine-video-720p by 29 points. Notably, the model achieves this at 720p resolution, outperforming competitors that operate at 1080p, which suggests that our improvements in motion dynamics and visual coherence are more perceptually significant than resolution alone. The Rank Spread of 1$\leftrightarrow$1 on both leaderboards indicates consistently top-ranked performance across evaluation dimensions. These results complement our SeedVideoBench2.0 findings, demonstrating that the gains observed in objective metrics translate directly into stronger human preference.
+
+
+
+
+
+\subsection{Text-to-Video Evaluation on SeedVideoBench 2.0}
+
+\subsubsection{Overall Results}
+
+\vspace{-0.4cm}
+\input{tables/t2v/t2v_overall}
+\vspace{-0.7cm}
+\input{tables/t2v/t2v_usability_rate}
+\vspace{-0.1cm}
+Table~\ref{tab:t2v_mos} summarizes the T2V results. Seedance 2.0 ranks first on all six dimensions, the only model above 3.4 on every dimension and improving over Seedance 1.5~\cite{seedance1p5} by an average of 0.86 points, with the largest gain on motion quality (+1.36). On both motion quality and audio-visual sync, Seedance 2.0 reaches 3.75, at least 0.65 points ahead of the runner-up. The audio dimensions are where competitors struggle most---most stay below 2.9---while Seedance 2.0 exceeds 3.5 on all three. Among competitors, Kling 3.0~\cite{kling3.0} is the most balanced overall, Sora 2 Pro~\cite{sora2} stands out on prompt following, and Veo 3.1~\cite{veo3p1} is weaker on audio. 
+
+The usability breakdown in Table~\ref{tab:t2v_rates} sharpens this picture. Seedance 2.0 is the only model with usability above 83\% on all dimensions, reaching 97.55\% on motion quality. More tellingly, Seedance 2.0 exceeds 51\% satisfaction on every dimension---the majority of its outputs score 4 or above---while no competitor exceeds 44\% on any single dimension. The gap is most pronounced on audio: audio quality satisfaction is 62.05\% vs.\ below 10\% for all competitors, and audio-visual sync reaches 68.30\% vs.\ a competitor high of 25.45\%. At the delight level (score of 5), only Seedance 2.0 produces any delight-rated audio quality outputs (6.70\%), and its audio prompt following delight rate of 26.92\% far exceeds the next-best Sora 2 Pro (11.68\%).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/T2V_01_Ad_Scene.pdf}
+        \caption{Ad Scene}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/T2V_02_Fiction_Scene.pdf}
+        \caption{Fiction Scene}
+    \end{subfigure}
+
+    \vspace{0.1em}
+
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/T2V_03_PGC_Scene.pdf}
+        \caption{PGC Scene}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/T2V_04_Consumer_Effects_Scene.pdf}
+        \caption{Consumer Effects Scene}
+    \end{subfigure}
+
+    \vspace{0.1em}
+
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/T2V_05_Social_Entertainment_Scene.pdf}
+        \caption{Social Scene}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/T2V_06_Basic_Scene.pdf}
+        \caption{Basic Scene}
+    \end{subfigure}
+
+    \caption{T2V performance comparison across six scenarios.}
+    \label{fig:t2v_comparison}
+\end{figure}
+
+
+
+
+\subsubsection{Motion Quality}
+\input{tables/t2v/t2v_motion}
+Seedance 2.0 leads on motion stability, editing rhythm, and multi-entity interaction, with far fewer cases of subject deformation and physically implausible motion than Seedance 1.5. Kling 3.0 ranks second but is limited on high-difficulty actions and complex camera work. Veo 3.1 and Sora 2 Pro handle basic motion reasonably well, yet fall short on fine-grained dynamics and long-take stability. The fine-grained breakdown in Table~\ref{tab:t2v_detailed} confirms this: Seedance 2.0 ranks first on 29 of 30 categories (tying with Kling 3.0 only on group coordinated motion), scoring 3.29--4.43. Multi-entity feature match (4.43), framing/composition (4.25), and editing rhythm (4.21) all exceed 4.0. Seedance 1.5 scored low on physical feedback (1.69), natural phenomena (2.00), and intense sports motion (2.00); Seedance 2.0 improves by over 1.5 points on each. Kling 3.0 does well on emotion \& expression (3.64), abstract challenges (3.57), and multi-entity feature match (3.43), but drops on intense sports motion (2.86), surreal motion (2.86), and special camera shots (3.08). Sora 2 Pro scores lowest on surreal motion (2.00) and intense sports motion (2.21); Veo 3.1 is weakest on multi-entity feature match (2.50) and group coordinated motion (2.33).
+
+\subsubsection{Video Prompt Following}
+\input{tables/t2v/t2v_video_adherence}
+Compared to Seedance 1.5, version 2.0 improves on text rendering, physical phenomena, intent comprehension, and style following, with more precise action following and reasonable creative interpretation beyond the core instructions. Kling 3.0 carries over strengths from Kling 2.6 on emotional expression and physical feedback, but stays weak on text following. Veo 3.1's main shortcoming is poor text generation and instruction response. Sora 2 Pro handles most categories well with strong creative interpretation, leading on abstract challenges, but scores lowest on surreal motion, placing it in the second tier. Table~\ref{tab:t2v_video_adherence_detailed} shows Seedance 2.0 first on 27 of 30 categories, scoring 2.71--4.29. The largest gains over Seedance 1.5 appear on text-related categories---creative text (1.86 $\to$ 3.43), short text (2.00 $\to$ 3.57), text overlay (2.15 $\to$ 3.31)---and on physical phenomena (1.92 $\to$ 3.31) and natural phenomena (2.56 $\to$ 3.89). Counter-reality instructions (4.29) and emotion \& expression (4.00) are its two highest categories. Sora 2 Pro leads on abstract challenges (4.17 vs.\ 3.86) and framing/composition (3.50 vs.\ 3.13), but drops to 1.86 on surreal motion. Veo 3.1 leads on anthropomorphic motion (3.00) but scores below 2.2 on text overlay (2.17), short text (2.17), and creative text (1.67). Kling 3.0 scores 3.43 on emotion \& expression and 3.23 on physical feedback, but falls to 2.00 on text overlay and creative text.
+
+
+
+\subsubsection{Video Aesthetics}
+\input{tables/t2v/t2v_aesthetics}
+Aesthetics is the most competitive dimension. Seedance 2.0 leads on visual effects, scene design, lighting and color, and realistic detail. Kling 3.0 is relatively strong on stylization and color expression, while other competitors are weaker on photorealism and fine detail. In Table~\ref{tab:t2v_aesthetics_detailed}, Seedance 2.0 ranks first or tied for first on 28 of 30 categories, scoring 2.79--4.14. Its highest scores are visual style (4.14), long script (4.14), framing/composition (4.13), and four categories at 4.00 (cinematic visual effects, editing rhythm, natural phenomena, multi-entity feature match). Seedance 2.0 does not lead on consumer visual effects (Seedance 1.5: 3.00 vs.\ 2.79) or surreal motion (Kling 3.0: 3.86 vs.\ 3.57), and ties on anthropomorphic motion (3.71, three-way) and advanced camera movement (3.54, tied with Kling 2.6). Kling 3.0 scores above 3.5 on 13 categories, with its best on surreal motion (3.86), same-type interaction (3.79), and framing/composition (3.75). Sora 2 Pro and Veo 3.1 lag: Sora 2 Pro drops below 2.5 on holidays (2.38), consumer visual effects (2.38), and natural phenomena (2.33); Veo 3.1 scores lowest on holidays (2.36), consumer visual effects (2.45), and multi-entity feature match (2.50).
+
+
+\subsubsection{Audio Quality}
+\input{tables/t2v/t2v_audio_quality}
+Moving to audio, Seedance 2.0 improves over Seedance 1.5 on vocal and singing expressiveness, BGM-to-visual matching, and audio layering. Kling 3.0 regresses from Kling 2.6 on singing/rap and ambient background sound. Sora 2 Pro produces vivid audio with strength on singing, though limited to a narrow set of categories. Competitors broadly have muddy audio, noticeable noise, and weak layering, especially on complex sound effects and vocal clarity. Per Table~\ref{tab:t2v_audio_quality_detailed}, Seedance 2.0 ranks first on all 17 categories, scoring 2.82--4.17. English (4.17), voice + action interaction (4.00), minority languages (3.82), and ambient/background sound (3.78) are strongest. The improvement over Seedance 1.5 is largest on Chinese opera (2.50 $\to$ 3.75), English (3.00 $\to$ 4.17), and singing/rap (2.71 $\to$ 3.71). Kling 3.0 drops below Kling 2.6 on singing/rap (2.71 vs.\ 3.14) and ambient/background sound (2.33 vs.\ 2.78), despite improving elsewhere. Sora 2 Pro scores 3.67 on singing/rap (second only to Seedance 2.0) and 3.17 on voice + action interaction, but falls to 2.17 on Chinese opera and 2.44 on ambient sound. No competitor exceeds 3.2 on any category apart from Sora 2 Pro's singing/rap (3.67).
+
+\subsubsection{Audio-Visual Sync}
+\input{tables/t2v/t2v_audio_video_sync}
+Lip synchronization and action-audio alignment are both strong for Seedance 2.0, with very few cases of delay or misalignment. Competitors commonly produce lip-speech mismatches and action-sound offsets, worse in fast dialogue and complex action scenes. In Table~\ref{tab:t2v_av_sync_detailed}, Seedance 2.0 ranks first on 16 of 17 categories (tying with Seedance 1.5 on off-screen voice at 2.86), scoring 2.86--4.17. English (4.17), singing/rap (4.14), dual-channel audio (4.00), and non-verbal voice (4.00) are strongest. The largest gains over Seedance 1.5 are Chinese multi-person dialogue (2.36 $\to$ 3.86), object interaction sound (2.65 $\to$ 3.82), and animal sound (2.79 $\to$ 3.93). No competitor reaches 3.5 on any category apart from Sora 2 Pro on singing/rap (3.50) and Seedance 1.5 on English (3.50). Veo 3.1 is weakest, dropping to 1.67 on spatial scene and 2.10 on Chinese multi-person dialogue. Kling 3.0 regresses from Kling 2.6 on singing/rap (2.57 vs.\ 3.00) and instruments \& audio (2.79 vs.\ 3.00), while improving on Chinese dialect (3.14 vs.\ 2.68).
+
+\subsubsection{Audio Prompt Following}
+\input{tables/t2v/t2v_audio_adherence}
+Audio prompt following is the dimension where competitors score lowest. Seedance 2.0 is strong on complex audio instructions involving multilingual dialogue, dialect-specific speech, and diverse sound profiles such as animal vocalizations. Sora 2 Pro has an edge on instrument and natural sound effect following, while other models are weaker at generating specific timbres and language-accurate audio. Table~\ref{tab:t2v_audio_adherence_detailed} shows Seedance 2.0 first on 16 of 17 categories (tying with Kling 3.0 on off-screen voice at 3.14), scoring 2.91--4.25. English (4.25), instruments \& audio (3.89), ambient/background sound (3.89), voice + action interaction (3.86), and animal sound (3.86) are strongest. The largest gains over Seedance 1.5 are Chinese opera (1.75 $\to$ 3.50), singing/rap (2.14 $\to$ 3.71), and animal sound (2.50 $\to$ 3.86). Chinese dialect drops below 2.0 for five of six models, and Chinese opera below 2.4 for five of six. Sora 2 Pro is the strongest competitor, scoring 3.67 on singing/rap, 3.64 on English, 3.61 on instruments \& audio, and 3.50 on voice + action interaction, but falls to 1.86 on Chinese dialect. Kling 3.0 regresses from Kling 2.6 on object interaction sound (2.00 vs.\ 2.41) and dual-channel audio (2.57 vs.\ 2.71). Veo 3.1 scores below 2.0 on Chinese dialect (1.20), Chinese variety show voice (1.57), Chinese opera (1.29), and off-screen voice (1.83).
+
+
+
+\subsection{Image-to-Video Evaluation on SeedVideoBench 2.0}
+\subsubsection{Overall Results}
+\input{tables/i2v/i2v_overall_score}
+Table~\ref{tab:i2v_mos} summarizes the I2V results. Seedance 2.0 ranks first on all six dimensions, scoring 3.31--3.70, while no competitor exceeds 3.18. The three video dimensions show 3.35 (motion quality), 3.46 (video prompt following), and 3.31 (image preservation). Source image preservation is the tightest race---Kling 3.0 trails by only 0.13---while motion quality shows a 0.55-point gap to the runner-up. The three audio dimensions are where competitors fall furthest behind: Seedance 2.0 scores 3.61, 3.54, and 3.70, while Kling 2.6 (2.21) and Wan 2.6~\cite{wan2p6} (2.18--2.55) sit well below 3.0. Seedance 1.5 Pro is second on audio (3.07, 2.95, 3.10) but still trails by 0.54--0.60. Audio prompt following (3.70) is Seedance 2.0's highest I2V score. A two-tier pattern is clear: Seedance 2.0 leads on both video and audio, while competitors are weaker on audio than on video.
+
+\input{tables/i2v/i2v_overall_analysis}
+Table~\ref{tab:i2v_rates} breaks this down further. Seedance 2.0 is the only model with usability above 87\% on all six dimensions. On motion quality, its 43.88\% satisfaction rate is over 3$\times$ the runner-up Kling 3.0 (12.00\%); on video prompt following, 47.48\% vs.\ Veo 3.1's 20.54\%. Source image preservation is again closest: 91.37\% usability vs.\ Kling 3.0's 90.55\%, though the satisfaction gap is wider (38.85\% vs.\ 27.27\%). The audio contrast is sharper. On audio quality, Seedance 2.0 reaches 97.42\% usability and 57.08\% satisfaction; Kling 2.6 and Wan 2.6 have usability below 28\%, meaning most of their audio is rated unacceptable. On audio prompt following, Seedance 2.0's 63.52\% satisfaction is 1.7$\times$ Seedance 1.5 Pro's 37.77\% and over 10$\times$ Kling 2.6's 5.70\%.
+
+Beyond the scores, human evaluation of generated videos surfaces additional patterns. Seedance 2.0 produces dynamic motion with a clear sense of momentum---combat and dance sequences mix slow-motion highlights with fast action in ways competitors do not, and facial expressions and gaze are more vivid than Seedance 1.5 Pro. Camera work tracks subject motion closely with varied angles and smooth push/pull transitions. First- and third-person game-following perspectives with handheld breathing effects are new to this version and add immersion. The model handles special art styles (felt, oil painting, Chinese gongbi) without breaking visual coherence, matching subject motion to the referenced style. Realistic and 3D visual effects render fluidly. On the audio side, dialogue voices carry emotional nuance in both Chinese and non-Chinese languages. Voice, sound effects, and audio are well-layered---outputs sound like composed audio rather than isolated tracks stacked together. Common Chinese dialects (Sichuan, Northeastern, Cantonese) come through accurately. Singing, rap, and instrumental audio across languages are strong, with melodies that fit the prompt context.
+
+
+\subsubsection{Detailed Visual Evaluation Results}
+\input{tables/i2v/i2v_analysis_visual}
+
+\subsubsection{Detailed Audio Evaluation Results}
+\input{tables/i2v/i2v_analysis_audio}
+
+
+\subsection{Reference-to-Video Evaluation on SeedVideoBench 2.0}
+\subsubsection{Quantitative Results}
+\input{tables/r2v/r2v_score}
+Seedance 2.0 leads all evaluated models on R2V, outperforming Kling 3 Omni~\cite{kling3.0}, Kling O1~\cite{klingO1}, and Vidu Q2 Pro~\cite{viduq2} across every dimension. It supports more multi-modal task types with higher accuracy---beyond subject, style, motion reference, and video editing supported by competitors, Seedance 2.0 also handles creative and visual-effects reference, video continuation and extension, and combined tasks such as motion reference + subject reference, with fewer issues of missing or confused input materials. Reference alignment is best across subject appearance and voice, motion, and style, with clear advantages in subject identity and style preservation. Motion quality---vividness, physical plausibility, and structural stability---is uniformly stronger, with stability as the largest lead. Prompt following is also strongest, particularly on long-text and complex narratives, visual effects, dialogue, text rendering, and open-ended instructions. Table~\ref{tab:r2v_eval} quantifies this: Seedance 2.0 ranks first on all five dimensions, scoring 2.50 and 2.52 on multimodal task following and prompt following (1--3 scale), and 3.54, 3.03, 3.24 on editing consistency, reference alignment, and motion quality (1--5 scale). The gaps are smallest on editing consistency (Kling 3.0 trails by 0.17) and largest on motion quality (0.86--0.94 behind across all competitors) and reference alignment (0.66--1.24 behind). Vidu Q2 Pro scores lowest on three of five dimensions. Kling 3.0 and Kling O1 trade second and third depending on the dimension, but neither approaches Seedance 2.0 on motion quality or prompt following.
+
+\input{tables/r2v/r2v_support_matrix}
+Table~\ref{tab:r2v_task_support} compares multi-modal task support. Seedance 2.0 supports 20 of 22 input modalities---the broadest of any model. The two unsupported tasks (subject audio-visual + audio reference, video audio editing) are unsupported by every model. Three task groups are exclusive to Seedance 2.0: all three visual effects / creative reference variants and all four continuation / extension variants, totaling 7 tasks no competitor can handle. Kling 3 Omni supports 9 of 22, lacking style reference, visual effects / creative reference, and continuation / extension. Vidu Q2 Pro supports 13 of 22, covering style reference but missing visual effects / creative reference and continuation / extension. Kling O1 is the most limited at 10 of 22, additionally lacking video-based subject reference and audio-visual inputs.
+
+\input{tables/r2v/r2v_analysis}
+
+\subsection{Visualization Results}
+Leveraging significant advancements in foundational capabilities and Multimodal Task Performance, Seedance 2.0 will deliver an entirely new creative experience for users. It is capable of synthesizing temporally precise and complex interactive scenes with high fidelity. As shown in the first and second row of Figure~\ref{fig:t2v_i2v_visualization}, the generation process maintains exceptional motion quality by strictly adhering to real-world physical laws of motion, avoiding physical anomalies commonly observed in earlier AI-generated videos. For example, in the skating scenario, the model effectively renders a series of highly demanding maneuvers—such as synchronized take-offs, mid-air rotations, and precise landings. In response to the diversified demands of video content production, Seedance 2.0 demonstrates exceptional scenario adaptability in the third row of Figure~\ref{fig:t2v_i2v_visualization}. Whether applied to commercial advertising, television visual effects, video game animation, or explainer videos, the model consistently delivers high-quality generation results and robust multimodal task performance. By replacing complex visual effects pipelines and live-action workflows with AI-driven generation, Seedance 2.0 significantly reduces the production costs of professional audio and video content, shortens production cycles, and empowers both creators and enterprises to more effectively realize their creative visions.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/t2v_i2v_visualization.pdf}
+    \vspace{-0.8cm}
+    \caption{Visualization of text-to-video (T2V) and image-to-video (I2V) generation.}
+    \label{fig:t2v_i2v_visualization}
+\end{figure}
